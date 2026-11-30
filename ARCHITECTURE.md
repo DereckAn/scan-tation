@@ -167,7 +167,7 @@ popup.html
 popup.js           source (imports @ui-sdk/web)
 popup.bundle.js    built by `npm run build`, gitignored
 popup.css
-package.json       @ui-sdk/web (exact), esbuild; scripts: build, test
+package.json       @ui-sdk/web + @ui-sdk/core + esbuild, all exact; scripts: build, test
 trackers.js
 rules.js
 icons/

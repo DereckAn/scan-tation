@@ -6,8 +6,8 @@ Everything runs locally. Nothing leaves the browser except fetching the site's o
 
 ## Principles
 - Manifest V3, Chrome only, plain JS (ES modules), no UI framework.
-- Popup UI uses [ui-sdk](https://ui-sdk.dev/) Web Components (`@ui-sdk/web`), pinned to an exact version.
-  It's the only npm dependency besides `esbuild`, and only the popup is bundled
+- Popup UI uses [ui-sdk](https://ui-sdk.dev/) Web Components (`@ui-sdk/web` + its peer `@ui-sdk/core`),
+  both pinned to `0.1.0-beta.20`. They're the only npm dependencies besides `esbuild` (`0.28.2`), and only the popup is bundled
   (`npm run build` → `popup.bundle.js`). Everything else loads as-is.
 - All judgment lives in one pure module (`rules.js`) so it can be tested with plain `node`.
 - Data in, findings out. The popup only renders.
@@ -21,7 +21,8 @@ trackers.js        domain → { company, category } list + known tracking cookie
 rules.js           pure: scan data → findings[] + verdict   (the "brain")
 popup.html/.js     runs the scan, fetches policy text, renders the report with ui-sdk components
 popup.css          styles for the (unstyled) ui-sdk components
-package.json       @ui-sdk/web + esbuild; scripts: build, test
+package.json       @ui-sdk/web + @ui-sdk/core + esbuild, all exact; scripts: build, test
+icons/             16/32/48/128 PNG
 test/rules.test.mjs  node:assert test, fixture = the real lounge.ai scan
 test/fixtures/lounge.json  that fixture
 ```
@@ -89,18 +90,26 @@ Upgrade path: generate from DuckDuckGo Tracker Radar / Disconnect list
 (both CC BY-NC-SA — fine for a personal/non-commercial project, check before selling).
 
 ## Test
-`node --test test/` — runs `analyze()` on the lounge.ai fixture and asserts it finds:
+`npm test` (`node --test`, picks up `test/*.test.mjs`) — runs `analyze()` on the lounge.ai fixture and asserts it finds:
 Google Ads, Meta, LinkedIn, Cometly; no consent banner; those 4 not in the policy;
 "draft" red flag; verdict = "Be careful".
 
 ## Phases
-0. Repo skeleton + manifest; load unpacked in `chrome://extensions`, icon shows a popup.
-1. background.js request log + collect.js + cookies → dump raw scan JSON in the popup.
-2. trackers.js + rules.js + test with the lounge.ai fixture.
-3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible).
-4. Hardening: client-rendered policy pages (fallback: open in background tab, read rendered text, close),
-   partitioned cookies, more trackers.
-Later: Option 2 — feed findings to Chrome's built-in Gemini Nano for a prose summary.
+Tracked on the [scan-tation board](https://github.com/users/DereckAn/projects/8).
+
+| Phase | Issue | Status |
+|-------|-------|--------|
+| 0. Repo skeleton + manifest; load unpacked, icon shows a popup with a ui-sdk button | #1 | ✅ Done (`d3b08a9`) |
+| 1. background.js request log + collect.js + cookies → dump raw scan JSON in the popup | #2 (#3, #4, #5) | Todo |
+| 2. trackers.js + rules.js + test with the lounge.ai fixture | #6 (#7, #8, #9) | Todo |
+| 3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible) | #10 | Todo |
+| 4. Hardening: client-rendered policy fallback, partitioned cookies, more trackers, PSL | #11 (#12–#15) | Todo |
+| Later: Option 2 — Chrome's built-in Gemini Nano for a prose summary | #16 | Backlog |
+
+Phase 0 notes:
+- The manifest declares all permissions already, but no `background` key: Chrome refuses to load
+  an extension whose service worker file is missing. #3 adds both.
+- Not yet verified by loading unpacked in real Chrome; the popup was checked as a served page.
 
 ## Known limits (say so in the UI)
 - Sees only what loads in your browser, not what the server does afterwards.
