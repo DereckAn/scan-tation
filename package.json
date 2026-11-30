@@ -1,0 +1,16 @@
+{
+  "name": "scan-tation",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild popup.js --bundle --format=esm --outfile=popup.bundle.js",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.20",
+    "@ui-sdk/web": "0.1.0-beta.20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
