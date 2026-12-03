@@ -53,3 +53,13 @@ main { padding: 16px; }
 [data-slot="button"][data-pending] { opacity: 0.7; cursor: progress; }
 [data-slot="button"]:not([data-pending]) [data-show="pending"],
 [data-slot="button"][data-pending] [data-show="idle"] { display: none; }
+
+#raw {
+  max-height: 320px;
+  overflow: auto;
+  margin: 12px 0 0;
+  font-size: 11px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+#raw:empty { display: none; }
