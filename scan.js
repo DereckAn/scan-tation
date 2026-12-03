@@ -4,13 +4,19 @@
 export async function scanTab(tab) {
   const url = new URL(tab.url);
   const [requests, page] = await Promise.all([requestLog(tab.id), collectPage(tab.id)]);
-  const cookies = await cookieNames([url.hostname, ...requests.map((r) => r.host)]);
+  const [cookies, policy, terms] = await Promise.all([
+    cookieNames([url.hostname, ...requests.map((r) => r.host)]),
+    fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']),
+    fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
+  ]);
   return {
     pageUrl: tab.url,
     protocol: url.protocol,
     requests,
     cookies,
     page,
+    policy,
+    terms,
   };
 }
 
@@ -31,4 +37,28 @@ async function cookieNames(hosts) {
   const lists = await Promise.all([...new Set(hosts)].map((domain) => chrome.cookies.getAll({ domain })));
   for (const c of lists.flat()) seen.set(`${c.name}@${c.domain}`, { name: c.name, domain: c.domain });
   return [...seen.values()];
+}
+
+// First linked doc of that kind, else the usual paths. First one with text wins.
+async function fetchDoc(links, kind, origin, fallbacks) {
+  const urls = [...links.filter((l) => l.kind === kind).map((l) => l.href), ...fallbacks.map((p) => origin + p)];
+  let last = { url: null, status: null, text: '' };
+  for (const url of [...new Set(urls)].slice(0, 4)) {
+    try {
+      const res = await fetch(url, { credentials: 'omit', redirect: 'follow' });
+      const text = res.ok ? htmlToText(await res.text()) : '';
+      last = { url: res.url || url, status: res.status, text };
+      if (text) return last;
+    } catch {
+      last = { url, status: null, text: '' };
+    }
+  }
+  return last;
+}
+
+// Script and style text is not policy text (lounge.ai returned tracker JS without this).
+export function htmlToText(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html');
+  doc.querySelectorAll('script, style, noscript, template, svg').forEach((el) => el.remove());
+  return (doc.body?.textContent ?? '').replace(/\s+/g, ' ').trim();
 }
