@@ -1,0 +1,144 @@
+// Hand-curated tracker list. Pure data + lookups, no Chrome APIs.
+// Categories: ads, analytics, session-replay, social, marketing.
+// aliases: words that count as "the policy mentions this company".
+
+const COMPANIES = [
+  { company: 'Google', category: 'ads', aliases: ['google'], domains: [
+    'doubleclick.net', 'googleadservices.com', 'googlesyndication.com', 'googletagservices.com',
+    'adservice.google.com', 'pagead2.googlesyndication.com', 'googleads.g.doubleclick.net', 'ads.google.com'] },
+  { company: 'Google Analytics', category: 'analytics', aliases: ['google analytics', 'google'], domains: [
+    'google-analytics.com', 'analytics.google.com', 'googletagmanager.com', 'region1.google-analytics.com'] },
+  { company: 'Meta', category: 'ads', aliases: ['meta', 'facebook', 'instagram'], domains: [
+    'facebook.net', 'facebook.com', 'connect.facebook.net', 'fbcdn.net', 'instagram.com', 'fbsbx.com'] },
+  { company: 'LinkedIn', category: 'ads', aliases: ['linkedin'], domains: [
+    'linkedin.com', 'licdn.com', 'ads.linkedin.com', 'px.ads.linkedin.com', 'snap.licdn.com'] },
+  { company: 'TikTok', category: 'ads', aliases: ['tiktok', 'bytedance'], domains: [
+    'tiktok.com', 'analytics.tiktok.com', 'tiktokcdn.com', 'byteoversea.com'] },
+  { company: 'X (Twitter)', category: 'ads', aliases: ['twitter', 'x corp'], domains: [
+    'ads-twitter.com', 'static.ads-twitter.com', 'analytics.twitter.com', 't.co', 'twitter.com', 'x.com'] },
+  { company: 'Microsoft Ads', category: 'ads', aliases: ['microsoft', 'bing'], domains: [
+    'bat.bing.com', 'bing.com', 'msads.net'] },
+  { company: 'Microsoft Clarity', category: 'session-replay', aliases: ['clarity', 'microsoft'], domains: [
+    'clarity.ms'] },
+  { company: 'Amazon Ads', category: 'ads', aliases: ['amazon'], domains: [
+    'amazon-adsystem.com', 'assoc-amazon.com'] },
+  { company: 'Pinterest', category: 'ads', aliases: ['pinterest'], domains: [
+    'pinterest.com', 'pinimg.com', 'ct.pinterest.com'] },
+  { company: 'Snap', category: 'ads', aliases: ['snapchat', 'snap inc'], domains: [
+    'sc-static.net', 'snapchat.com', 'tr.snapchat.com'] },
+  { company: 'Reddit', category: 'ads', aliases: ['reddit'], domains: [
+    'redditstatic.com', 'alb.reddit.com', 'reddit.com'] },
+  { company: 'Criteo', category: 'ads', aliases: ['criteo'], domains: ['criteo.com', 'criteo.net'] },
+  { company: 'Taboola', category: 'ads', aliases: ['taboola'], domains: ['taboola.com'] },
+  { company: 'Outbrain', category: 'ads', aliases: ['outbrain'], domains: ['outbrain.com'] },
+  { company: 'The Trade Desk', category: 'ads', aliases: ['trade desk'], domains: ['adsrvr.org'] },
+  { company: 'AppNexus (Xandr)', category: 'ads', aliases: ['xandr', 'appnexus'], domains: ['adnxs.com'] },
+  { company: 'Quantcast', category: 'ads', aliases: ['quantcast'], domains: ['quantserve.com', 'quantcount.com'] },
+  { company: 'AdRoll', category: 'ads', aliases: ['adroll'], domains: ['adroll.com'] },
+  { company: 'Yahoo', category: 'ads', aliases: ['yahoo'], domains: ['ads.yahoo.com', 'analytics.yahoo.com', 'yimg.com'] },
+  { company: 'Cometly', category: 'marketing', aliases: ['cometly'], domains: ['cometly.com'] },
+  { company: 'Hotjar', category: 'session-replay', aliases: ['hotjar'], domains: ['hotjar.com', 'hotjar.io'] },
+  { company: 'FullStory', category: 'session-replay', aliases: ['fullstory'], domains: ['fullstory.com'] },
+  { company: 'LogRocket', category: 'session-replay', aliases: ['logrocket'], domains: ['logrocket.io', 'lr-ingest.io', 'lr-in.com'] },
+  { company: 'Smartlook', category: 'session-replay', aliases: ['smartlook'], domains: ['smartlook.com', 'smartlook.cloud'] },
+  { company: 'Mouseflow', category: 'session-replay', aliases: ['mouseflow'], domains: ['mouseflow.com'] },
+  { company: 'Lucky Orange', category: 'session-replay', aliases: ['lucky orange'], domains: ['luckyorange.com', 'luckyorange.net'] },
+  { company: 'Inspectlet', category: 'session-replay', aliases: ['inspectlet'], domains: ['inspectlet.com'] },
+  { company: 'Segment', category: 'analytics', aliases: ['segment', 'twilio'], domains: ['segment.com', 'segment.io', 'cdn.segment.com'] },
+  { company: 'Mixpanel', category: 'analytics', aliases: ['mixpanel'], domains: ['mixpanel.com', 'mxpnl.com'] },
+  { company: 'Amplitude', category: 'analytics', aliases: ['amplitude'], domains: ['amplitude.com'] },
+  { company: 'Heap', category: 'analytics', aliases: ['heap'], domains: ['heap.io', 'heapanalytics.com'] },
+  { company: 'PostHog', category: 'analytics', aliases: ['posthog'], domains: ['posthog.com', 'i.posthog.com'] },
+  { company: 'Adobe', category: 'analytics', aliases: ['adobe', 'omniture'], domains: ['omtrdc.net', 'demdex.net', '2o7.net', 'everesttech.net'] },
+  { company: 'Matomo', category: 'analytics', aliases: ['matomo', 'piwik'], domains: ['matomo.cloud'] },
+  { company: 'Plausible', category: 'analytics', aliases: ['plausible'], domains: ['plausible.io'] },
+  { company: 'Yandex', category: 'analytics', aliases: ['yandex'], domains: ['mc.yandex.ru', 'yandex.ru'] },
+  { company: 'New Relic', category: 'analytics', aliases: ['new relic'], domains: ['nr-data.net', 'newrelic.com'] },
+  { company: 'Sentry', category: 'analytics', aliases: ['sentry'], domains: ['sentry.io', 'sentry-cdn.com'] },
+  { company: 'Datadog', category: 'analytics', aliases: ['datadog'], domains: ['browser-intake-datadoghq.com', 'datadoghq.com'] },
+  { company: 'Optimizely', category: 'analytics', aliases: ['optimizely'], domains: ['optimizely.com'] },
+  { company: 'VWO', category: 'analytics', aliases: ['vwo', 'wingify'], domains: ['visualwebsiteoptimizer.com', 'wingify.com'] },
+  { company: 'Chartbeat', category: 'analytics', aliases: ['chartbeat'], domains: ['chartbeat.com', 'chartbeat.net'] },
+  { company: 'comScore', category: 'analytics', aliases: ['comscore'], domains: ['scorecardresearch.com'] },
+  { company: 'HubSpot', category: 'marketing', aliases: ['hubspot'], domains: [
+    'hubspot.com', 'hs-scripts.com', 'hs-analytics.net', 'hsforms.net', 'hs-banner.com', 'hscollectedforms.net', 'hsadspixel.net'] },
+  { company: 'Intercom', category: 'marketing', aliases: ['intercom'], domains: ['intercom.io', 'intercomcdn.com', 'intercomassets.com'] },
+  { company: 'Drift', category: 'marketing', aliases: ['drift', 'salesloft'], domains: ['drift.com', 'driftt.com'] },
+  { company: 'Marketo', category: 'marketing', aliases: ['marketo', 'adobe'], domains: ['marketo.net', 'mktoresp.com'] },
+  { company: 'Salesforce', category: 'marketing', aliases: ['salesforce', 'pardot'], domains: ['pardot.com', 'exacttarget.com', 'krxd.net'] },
+  { company: 'Klaviyo', category: 'marketing', aliases: ['klaviyo'], domains: ['klaviyo.com'] },
+  { company: 'Mailchimp', category: 'marketing', aliases: ['mailchimp', 'intuit'], domains: ['chimpstatic.com', 'list-manage.com'] },
+  { company: 'Zendesk', category: 'marketing', aliases: ['zendesk'], domains: ['zdassets.com', 'zendesk.com'] },
+  { company: 'Crisp', category: 'marketing', aliases: ['crisp'], domains: ['crisp.chat'] },
+  { company: 'Tawk.to', category: 'marketing', aliases: ['tawk'], domains: ['tawk.to'] },
+  { company: 'Clearbit', category: 'marketing', aliases: ['clearbit'], domains: ['clearbit.com', 'clearbitscripts.com'] },
+  { company: '6sense', category: 'marketing', aliases: ['6sense'], domains: ['6sc.co', '6sense.com'] },
+  { company: 'ZoomInfo', category: 'marketing', aliases: ['zoominfo'], domains: ['zoominfo.com', 'ws.zoominfo.com'] },
+  { company: 'Hyros', category: 'marketing', aliases: ['hyros'], domains: ['hyros.com'] },
+  { company: 'Triple Whale', category: 'marketing', aliases: ['triple whale'], domains: ['triplewhale.com'] },
+  { company: 'Rewardful', category: 'marketing', aliases: ['rewardful'], domains: ['rewardful.com', 'getrewardful.com'] },
+  { company: 'Calendly', category: 'marketing', aliases: ['calendly'], domains: ['calendly.com'] },
+  { company: 'YouTube', category: 'social', aliases: ['youtube', 'google'], domains: ['youtube.com', 'youtube-nocookie.com', 'ytimg.com'] },
+  { company: 'Vimeo', category: 'social', aliases: ['vimeo'], domains: ['vimeo.com', 'vimeocdn.com'] },
+  { company: 'AddThis', category: 'social', aliases: ['addthis'], domains: ['addthis.com'] },
+  { company: 'ShareThis', category: 'social', aliases: ['sharethis'], domains: ['sharethis.com'] },
+  { company: 'Disqus', category: 'social', aliases: ['disqus'], domains: ['disqus.com', 'disquscdn.com'] },
+];
+
+/** Known tracking cookie names. A trailing * matches any suffix. */
+const COOKIES = {
+  '_ga': 'Google Analytics', '_ga_*': 'Google Analytics', '_gid': 'Google Analytics', '_gat*': 'Google Analytics',
+  '_gcl_au': 'Google', '_gcl_aw': 'Google', 'IDE': 'Google', 'test_cookie': 'Google', 'NID': 'Google',
+  '_fbp': 'Meta', '_fbc': 'Meta', 'fr': 'Meta',
+  'li_*': 'LinkedIn', 'lidc': 'LinkedIn', 'bcookie': 'LinkedIn', 'UserMatchHistory': 'LinkedIn', 'AnalyticsSyncHistory': 'LinkedIn',
+  '_ttp': 'TikTok', 'ttwid': 'TikTok',
+  'personalization_id': 'X (Twitter)', 'muc_ads': 'X (Twitter)',
+  '_uetsid': 'Microsoft Ads', '_uetvid': 'Microsoft Ads', 'MUID': 'Microsoft Ads',
+  '_clck': 'Microsoft Clarity', '_clsk': 'Microsoft Clarity',
+  '_hjSession*': 'Hotjar', '_hjid': 'Hotjar', '_hj*': 'Hotjar',
+  '_pin_unauth': 'Pinterest', '_pinterest_ct_ua': 'Pinterest',
+  '_scid': 'Snap', '_rdt_uuid': 'Reddit',
+  'hubspotutk': 'HubSpot', '__hstc': 'HubSpot', '__hssc': 'HubSpot', '__hssrc': 'HubSpot',
+  'intercom-*': 'Intercom', 'ajs_anonymous_id': 'Segment', 'ajs_user_id': 'Segment',
+  'mp_*': 'Mixpanel', 'amp_*': 'Amplitude', 'ph_*': 'PostHog',
+  'comet_*': 'Cometly', '_mkto_trk': 'Marketo', '_fs_*': 'FullStory', 'fs_uid': 'FullStory',
+  'ar_debug': 'Google', '__Secure-3PSID': 'Google',
+};
+
+const BY_DOMAIN = new Map();
+const BY_COMPANY = new Map();
+for (const { domains, ...info } of COMPANIES) {
+  BY_COMPANY.set(info.company, info);
+  for (const d of domains) BY_DOMAIN.set(d, info);
+}
+
+/** px.ads.linkedin.com → ads.linkedin.com → linkedin.com. Returns {company, category, aliases} or null. */
+export function lookupHost(host) {
+  const labels = host.toLowerCase().replace(/\.$/, '').split('.');
+  for (let i = 0; i < labels.length - 1; i++) {
+    const hit = BY_DOMAIN.get(labels.slice(i).join('.'));
+    if (hit) return hit;
+  }
+  return null;
+}
+
+/** Company for a tracking cookie name, or null. */
+export function lookupCookie(name) {
+  if (COOKIES[name]) return COOKIES[name];
+  for (const [pattern, company] of Object.entries(COOKIES)) {
+    if (pattern.endsWith('*') && name.startsWith(pattern.slice(0, -1))) return company;
+  }
+  return null;
+}
+
+export function company(name) {
+  return BY_COMPANY.get(name) ?? null;
+}
+
+export const CATEGORY_WHY = {
+  ads: 'Builds an ad profile of you across sites.',
+  analytics: 'Measures what you do on this site.',
+  'session-replay': 'Records your clicks, scrolling and typing to replay later.',
+  social: 'Lets a social network see you visited, even without clicking.',
+  marketing: 'Ties your visit to a sales or marketing profile.',
+};
