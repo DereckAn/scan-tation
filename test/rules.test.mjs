@@ -1,0 +1,47 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { analyze, policyDate, registrableDomain } from '../rules.js';
+
+const load = (name) => JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, import.meta.url)));
+const now = Date.parse('2026-11-30');
+const ids = (report) => report.findings.map((f) => f.id);
+
+test('lounge.ai: trackers, no banner, undisclosed, draft, careful', () => {
+  const report = analyze(load('lounge'), { now });
+  const companies = report.trackers.map((t) => t.company);
+  for (const c of ['Google Ads', 'Meta', 'LinkedIn', 'Cometly']) assert.ok(companies.includes(c), c);
+
+  const cookies = report.findings.find((f) => f.id === 'tracking-cookies');
+  assert.equal(cookies.level, 'warn'); // no consent banner
+
+  const undisclosed = report.findings.find((f) => f.id === 'undisclosed');
+  for (const c of ['Google Ads', 'Meta', 'LinkedIn', 'Cometly']) assert.ok(undisclosed.companies.includes(c), c);
+
+  assert.ok(ids(report).includes('policy-draft'));
+  assert.ok(!ids(report).includes('no-policy'));
+  assert.equal(report.verdict, 'careful');
+  assert.match(report.summary, /before any consent; the privacy policy mentions none of them/);
+});
+
+test('clean site comes out clean', () => {
+  const report = analyze(load('clean'), { now });
+  assert.equal(report.verdict, 'clean', JSON.stringify(report.findings, null, 2));
+  assert.deepEqual(ids(report), ['policy-good']);
+});
+
+test('"we may sell" without a negation is a red flag', () => {
+  const scan = load('clean');
+  scan.policy.text += ' We may sell your data to partners.';
+  assert.ok(ids(analyze(scan, { now })).includes('sells-data'));
+});
+
+test('policyDate reads common formats', () => {
+  assert.equal(policyDate('Last updated: March 3rd, 2019'), Date.parse('March 3, 2019'));
+  assert.equal(policyDate('Effective date: 2024-01-02'), Date.parse('2024-01-02'));
+  assert.equal(policyDate('no date here'), null);
+});
+
+test('registrableDomain', () => {
+  assert.equal(registrableDomain('px.ads.linkedin.com'), 'linkedin.com');
+});

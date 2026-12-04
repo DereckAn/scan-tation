@@ -182,7 +182,7 @@ function mentions(text, phrase) {
 
 /** "Last updated: March 3, 2021" / "Effective 2021-03-03" → ms, or null. */
 export function policyDate(text) {
-  const m = text.match(/(last (updated|modified|revised)|effective( date)?|updated( on)?)\s*[:\-–]?\s*(?:on\s+)?([A-Za-z]+\.? \d{1,2},? \d{4}|\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})/i);
+  const m = text.match(/(last (updated|modified|revised)|effective( date)?|updated( on)?)\s*[:\-–]?\s*(?:on\s+)?([A-Za-z]+\.? \d{1,2}(?:st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})/i);
   if (!m) return null;
   const t = Date.parse(m[5].replace(/(\d)(st|nd|rd|th)/, '$1'));
   return Number.isNaN(t) ? null : t;

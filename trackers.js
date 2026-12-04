@@ -3,7 +3,7 @@
 // aliases: words that count as "the policy mentions this company".
 
 const COMPANIES = [
-  { company: 'Google', category: 'ads', aliases: ['google'], domains: [
+  { company: 'Google Ads', category: 'ads', aliases: ['google'], domains: [
     'doubleclick.net', 'googleadservices.com', 'googlesyndication.com', 'googletagservices.com',
     'adservice.google.com', 'pagead2.googlesyndication.com', 'googleads.g.doubleclick.net', 'ads.google.com'] },
   { company: 'Google Analytics', category: 'analytics', aliases: ['google analytics', 'google'], domains: [
@@ -88,7 +88,7 @@ const COMPANIES = [
 /** Known tracking cookie names. A trailing * matches any suffix. */
 const COOKIES = {
   '_ga': 'Google Analytics', '_ga_*': 'Google Analytics', '_gid': 'Google Analytics', '_gat*': 'Google Analytics',
-  '_gcl_au': 'Google', '_gcl_aw': 'Google', 'IDE': 'Google', 'test_cookie': 'Google', 'NID': 'Google',
+  '_gcl_au': 'Google Ads', '_gcl_aw': 'Google Ads', 'IDE': 'Google Ads', 'test_cookie': 'Google Ads', 'NID': 'Google Ads',
   '_fbp': 'Meta', '_fbc': 'Meta', 'fr': 'Meta',
   'li_*': 'LinkedIn', 'lidc': 'LinkedIn', 'bcookie': 'LinkedIn', 'UserMatchHistory': 'LinkedIn', 'AnalyticsSyncHistory': 'LinkedIn',
   '_ttp': 'TikTok', 'ttwid': 'TikTok',
@@ -102,7 +102,7 @@ const COOKIES = {
   'intercom-*': 'Intercom', 'ajs_anonymous_id': 'Segment', 'ajs_user_id': 'Segment',
   'mp_*': 'Mixpanel', 'amp_*': 'Amplitude', 'ph_*': 'PostHog',
   'comet_*': 'Cometly', '_mkto_trk': 'Marketo', '_fs_*': 'FullStory', 'fs_uid': 'FullStory',
-  'ar_debug': 'Google', '__Secure-3PSID': 'Google',
+  'ar_debug': 'Google Ads', '__Secure-3PSID': 'Google Ads',
 };
 
 const BY_DOMAIN = new Map();

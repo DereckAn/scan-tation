@@ -1,0 +1,22 @@
+{
+  "pageUrl": "https://quiet.example.org/",
+  "protocol": "https:",
+  "requests": [
+    { "host": "quiet.example.org", "type": "main_frame" },
+    { "host": "static.example.org", "type": "stylesheet" }
+  ],
+  "cookies": [{ "name": "session", "domain": "quiet.example.org" }],
+  "page": {
+    "scripts": ["https://quiet.example.org/app.js"],
+    "iframes": [],
+    "forms": ["https://quiet.example.org/search"],
+    "hasConsentBanner": false,
+    "policyLinks": [{ "kind": "privacy", "href": "https://quiet.example.org/privacy" }]
+  },
+  "policy": {
+    "url": "https://quiet.example.org/privacy",
+    "status": 200,
+    "text": "Privacy Policy. Last updated: 2026-06-01. We collect only what we need to run this site: a session cookie that keeps you signed in. We do not use analytics or advertising services and we do not sell your personal information. Under the GDPR you can ask for a copy of your data or ask us to delete your account at any time by writing to privacy@example.org."
+  },
+  "terms": { "url": "https://quiet.example.org/terms", "status": 200, "text": "Terms of use." }
+}

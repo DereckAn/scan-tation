@@ -1,0 +1,45 @@
+{
+  "pageUrl": "https://lounge.ai/",
+  "protocol": "https:",
+  "requests": [
+    { "host": "lounge.ai", "type": "main_frame" },
+    { "host": "www.lounge.ai", "type": "script" },
+    { "host": "fonts.googleapis.com", "type": "stylesheet" },
+    { "host": "fonts.gstatic.com", "type": "font" },
+    { "host": "www.googletagmanager.com", "type": "script" },
+    { "host": "googleads.g.doubleclick.net", "type": "script" },
+    { "host": "www.googleadservices.com", "type": "script" },
+    { "host": "connect.facebook.net", "type": "script" },
+    { "host": "www.facebook.com", "type": "image" },
+    { "host": "snap.licdn.com", "type": "script" },
+    { "host": "px.ads.linkedin.com", "type": "image" },
+    { "host": "js.cometly.com", "type": "script" },
+    { "host": "t.cometly.com", "type": "xmlhttprequest" }
+  ],
+  "cookies": [
+    { "name": "_ga", "domain": ".lounge.ai" },
+    { "name": "_ga_7XKQ2M", "domain": ".lounge.ai" },
+    { "name": "_gcl_au", "domain": ".lounge.ai" },
+    { "name": "_fbp", "domain": ".lounge.ai" },
+    { "name": "li_gc", "domain": ".linkedin.com" },
+    { "name": "comet_token", "domain": ".lounge.ai" }
+  ],
+  "page": {
+    "scripts": [
+      "https://www.googletagmanager.com/gtag/js?id=AW-0000000",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+      "https://js.cometly.com/comet.js"
+    ],
+    "iframes": [],
+    "forms": ["https://lounge.ai/waitlist"],
+    "hasConsentBanner": false,
+    "policyLinks": [{ "kind": "privacy", "href": "https://lounge.ai/privacy" }]
+  },
+  "policy": {
+    "url": "https://lounge.ai/privacy",
+    "status": 200,
+    "text": "Privacy Policy DRAFT - for counsel to review before publishing. Last updated: November 2, 2026. Lounge (\"we\", \"us\") respects your privacy. This policy explains what information we collect when you use our website and services. Information you give us: your name, email address and any messages you send us when you join the waitlist. Information collected automatically: device and browser type, pages viewed and the referring site, collected through cookies and similar technologies to understand how the site is used and to improve our marketing. How we use information: to provide and improve the service, to contact you about the waitlist, and to measure the performance of our campaigns. Sharing: we share information with service providers who help us operate the site, under contracts that limit their use of it. Your choices: you can opt out of marketing emails at any time. Contact: privacy@lounge.ai."
+  },
+  "terms": { "url": "https://lounge.ai/terms", "status": 404, "text": "" }
+}
