@@ -92,10 +92,132 @@ const RULES = [
       detail: `${list(names)}.` + (banner ? ' A consent banner is shown.' : ' No consent banner was found.'),
     }];
   },
+  // 6. Tracker company not mentioned in the privacy policy
+  (scan, ctx) => {
+    if (!ctx.policyText) return [];
+    const missing = ctx.trackers.filter((t) => !t.aliases.some((a) => mentions(ctx.policyText, a)));
+    return missing.length ? [{
+      level: 'bad', id: 'undisclosed', title: `Policy doesn't mention ${plural(missing.length, 'tracker')}`,
+      detail: `The privacy policy never names ${list(missing.map((t) => t.company))}.`,
+      companies: missing.map((t) => t.company),
+    }] : [];
+  },
+
+  // 7. No privacy policy
+  (scan, ctx) => ctx.policyText.length >= 200 ? [] : [{
+    level: 'bad', id: 'no-policy', title: 'No privacy policy found',
+    detail: scan.policy?.url
+      ? `Tried ${scan.policy.url} (${scan.policy.status ?? 'no response'}) and found no readable policy.`
+      : 'No privacy policy link on the page and none at the usual addresses.',
+  }],
+
+  // 8. Red-flag phrases
+  (scan, ctx) => {
+    const t = ctx.policyText;
+    const out = [];
+    const sloppy = ['draft', 'counsel to review', 'lorem ipsum', 'insert company name', '[company]']
+      .filter((p) => mentions(t, p));
+    if (sloppy.length) out.push({
+      level: 'warn', id: 'policy-draft', title: 'Policy looks unfinished',
+      detail: `It contains ${list(sloppy.map((p) => `"${p}"`))}.`,
+    });
+    const sells = [...t.matchAll(/(\w+\s+\w+\s+)?(we may sell|sell your (personal )?(data|information))/g)]
+      .filter((m) => !/\b(not|never|don't|won't)\b/.test(m[1] ?? ''));
+    if (sells.length) out.push({
+      level: 'bad', id: 'sells-data', title: 'Policy says it may sell your data',
+      detail: `It says "${sells[0][2]}".`,
+    });
+    return out;
+  },
+
+  // 9. Green flags
+  (scan, ctx) => {
+    const t = ctx.policyText;
+    const flags = [
+      [/do not sell|don't sell|never sell|will not sell/, 'says it does not sell your data'],
+      [/delete your (account|data|information)/, 'explains how to delete your data'],
+      [/\bgdpr\b|general data protection regulation/, 'covers GDPR rights'],
+      [/data portability|export (your|a copy of your) data|copy of your (personal )?data/, 'lets you export your data'],
+    ].filter(([re]) => re.test(t)).map(([, label]) => label);
+    return flags.length ? [{
+      level: 'ok', id: 'policy-good', title: 'Policy has good signs',
+      detail: `It ${list(flags)}.`,
+    }] : [];
+  },
+
+  // 10. Forms that send data elsewhere or unencrypted
+  (scan, ctx) => {
+    const bad = scan.page.forms.filter((a) => a.startsWith('http:') || ctx.isThirdParty(hostOf(a)));
+    return bad.length ? [{
+      level: 'bad', id: 'insecure-form', title: 'A form sends your input elsewhere',
+      detail: `Form data goes to ${list([...new Set(bad.map((a) => a.startsWith('http:') ? `${a} (unencrypted)` : hostOf(a)))])}.`,
+    }] : [];
+  },
+
+  // 11. Hidden third-party iframe
+  (scan, ctx) => {
+    const hidden = scan.page.iframes.filter((f) => f.hidden && ctx.isThirdParty(hostOf(f.src)));
+    return hidden.length ? [{
+      level: 'warn', id: 'hidden-iframe', title: 'Hidden frames from other sites',
+      detail: `Invisible frames load ${list([...new Set(hidden.map((f) => hostOf(f.src)))])}.`,
+    }] : [];
+  },
+
+  // 12. Policy last updated more than 3 years ago
+  (scan, ctx) => {
+    const updated = policyDate(scan.policy?.text ?? '');
+    if (!updated) return [];
+    const years = (ctx.now - updated) / (365.25 * 864e5);
+    return years > 3 ? [{
+      level: 'warn', id: 'policy-old', title: 'Policy is out of date',
+      detail: `Last updated ${new Date(updated).toISOString().slice(0, 10)}, over ${Math.floor(years)} years ago.`,
+    }] : [];
+  },
 ];
+
+const escapeRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+function mentions(text, phrase) {
+  return new RegExp(`(^|[^a-z0-9])${escapeRe(phrase)}($|[^a-z0-9])`).test(text);
+}
+
+/** "Last updated: March 3, 2021" / "Effective 2021-03-03" → ms, or null. */
+export function policyDate(text) {
+  const m = text.match(/(last (updated|modified|revised)|effective( date)?|updated( on)?)\s*[:\-–]?\s*(?:on\s+)?([A-Za-z]+\.? \d{1,2},? \d{4}|\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})/i);
+  if (!m) return null;
+  const t = Date.parse(m[5].replace(/(\d)(st|nd|rd|th)/, '$1'));
+  return Number.isNaN(t) ? null : t;
+}
+
+const LEVELS = ['bad', 'warn', 'info', 'ok'];
+const VERDICTS = {
+  careful: 'Be careful',
+  tracking: 'Normal site, heavy tracking',
+  clean: 'Looks clean',
+};
+
+function summarize(findings, ctx, scan) {
+  const n = ctx.trackers.length;
+  const undisclosed = findings.find((f) => f.id === 'undisclosed')?.companies.length ?? 0;
+  const noPolicy = findings.some((f) => f.id === 'no-policy');
+  let s = n ? `Loads ${plural(n, 'tracker')}${scan.page.hasConsentBanner ? '' : ' before any consent'}` : 'No known trackers';
+  if (noPolicy) s += '; no privacy policy could be found';
+  else if (n && undisclosed === n) s += `; the privacy policy mentions none of them`;
+  else if (undisclosed) s += `; the privacy policy doesn't mention ${undisclosed} of them`;
+  else if (n) s += '; the privacy policy names them';
+  return `${s}.`;
+}
 
 export function analyze(scan, { now = Date.now() } = {}) {
   const ctx = { ...context(scan), now };
-  const findings = RULES.flatMap((rule) => rule(scan, ctx));
-  return { findings, ctx };
+  const findings = RULES.flatMap((rule) => rule(scan, ctx))
+    .sort((a, b) => LEVELS.indexOf(a.level) - LEVELS.indexOf(b.level));
+  const verdict = findings.some((f) => f.level === 'bad') ? 'careful'
+    : findings.some((f) => f.level === 'warn') ? 'tracking' : 'clean';
+  return {
+    verdict,
+    title: verdict === 'tracking' && !ctx.trackers.length ? 'A few concerns' : VERDICTS[verdict],
+    summary: summarize(findings, ctx, scan),
+    findings,
+    trackers: ctx.trackers,
+  };
 }
