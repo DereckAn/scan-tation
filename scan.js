@@ -11,9 +11,11 @@ export async function scanTab(tab) {
     // getAll({domain}) matches that domain and its subdomains, never a parent: asking for ai.lounge.ai
     // misses _ga/_fbp on .lounge.ai. The registrable domain covers the site and all its subdomains.
     cookieNames([site, ...requests.map((r) => r.host)], `${url.protocol}//${site}`),
-    fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']).then(renderedIfThin),
-    fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
+    inlineDoc(page, 'privacy', tab.url) ?? fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']).then(renderedIfThin),
+    inlineDoc(page, 'terms', tab.url) ?? fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
   ]);
+  // The text now lives in policy/terms; keep only where it was found.
+  page.inlineDocs = (page.inlineDocs ?? []).map(({ kind, id }) => ({ kind, id }));
   return {
     pageUrl: tab.url,
     protocol: url.protocol,
@@ -47,6 +49,12 @@ async function cookieNames(hosts, topLevelSite) {
   ]));
   for (const c of lists.flat()) seen.set(`${c.name}@${c.domain}`, { name: c.name, domain: c.domain });
   return [...seen.values()];
+}
+
+// Policy text already in the page (a modal opened by a footer button), found by collect.js.
+function inlineDoc(page, kind, pageUrl) {
+  const doc = page.inlineDocs?.find((d) => d.kind === kind);
+  return doc && { url: `${pageUrl.replace(/#.*$/, '')}#${doc.id}`, status: 200, text: doc.text, source: 'inline' };
 }
 
 const DOC_LINK = {

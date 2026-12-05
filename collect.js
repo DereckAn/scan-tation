@@ -38,5 +38,23 @@
     }
   }
 
-  return { scripts, iframes, forms, hasConsentBanner, policyLinks };
+  // Some sites (Allbirds) have no policy page: the footer button opens a modal whose full text is
+  // already in the DOM, e.g. <a aria-controls="modal-privacy-policy">Privacy policy</a> with no href.
+  const inlineDocs = [];
+  for (const el of document.querySelectorAll('[aria-controls], [data-target], [data-bs-target], a[href^="#"]')) {
+    const label = el.textContent.toLowerCase();
+    const kind = /privac/.test(label) ? 'privacy' : /terms|conditions/.test(label) ? 'terms' : null;
+    const id = (el.getAttribute('aria-controls') || el.getAttribute('data-bs-target') || el.getAttribute('data-target')
+      || el.getAttribute('href') || '').replace(/^#/, '');
+    const target = kind && id && document.getElementById(id);
+    if (!target || inlineDocs.some((d) => d.kind === kind)) continue;
+    // Hidden modals have no layout, so innerText won't space blocks apart: pad a copy instead.
+    const copy = target.cloneNode(true);
+    copy.querySelectorAll('script, style, button').forEach((n) => n.remove());
+    copy.querySelectorAll('*').forEach((n) => n.append(' '));
+    const text = copy.textContent.replace(/\s+/g, ' ').trim().slice(0, 200_000);
+    if (text.length >= 500) inlineDocs.push({ kind, id, text });
+  }
+
+  return { scripts, iframes, forms, hasConsentBanner, policyLinks, inlineDocs };
 })();

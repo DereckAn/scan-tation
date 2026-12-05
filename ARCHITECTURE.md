@@ -101,8 +101,10 @@ The scan object is the only thing `rules.js` sees. Anything new a rule needs get
  *     iframes: { src: string, hidden: boolean }[],
  *     forms: string[],                         // resolved form action URLs
  *     hasConsentBanner: boolean,
+ *     policyLinks: { kind: 'privacy'|'terms'|'cookie', href: string }[],
+ *     inlineDocs: { kind: 'privacy'|'terms', id: string }[],  // policy shown in an in-page modal
  *   },
- *   policy: { url: string|null, status: number|null, text: string, source?: 'fetched'|'rendered' },
+ *   policy: { url: string|null, status: number|null, text: string, source?: 'inline'|'fetched'|'rendered' },
  *   terms:  { url: string|null, status: number|null, text: string },
  * }} Scan */
 
@@ -125,6 +127,7 @@ array; `ctx` holds precomputed lookups (trackers found, first-party domain) so r
 | Hand-curated tracker list | Small, license-clean, readable | Coverage gaps hurt; generate from Tracker Radar / Disconnect |
 | "First party" = registrable domain from a trimmed PSL (`psl.js`, ~130 suffixes) | No full-list dependency, covers `co.uk`, `com.mx`, `github.io` | A real site is misjudged; bundle the full PSL |
 | Policy text from `fetch` + `DOMParser`; under 500 chars → read the rendered page in a background tab | Fast path opens no tabs; JS-rendered policies still work | — |
+| Policy already in the page (a footer button opening a modal, e.g. Allbirds) is read first, `source: 'inline'` | Some sites have no policy page at all; the modal text is in the DOM | — |
 | Optional generated tracker list (Disconnect) under the curated one | Coverage without losing curated names/aliases | Licence (CC BY-NC-SA) blocks a commercial release |
 
 ## Popup UI (ui-sdk)
