@@ -1,5 +1,5 @@
 // The brain: scan object → { verdict, summary, findings }. Pure, no Chrome APIs.
-import { lookupHost, lookupCookie } from './trackers.js';
+import { lookupHost, lookupScript, lookupCookie } from './trackers.js';
 import { registrableDomain } from './psl.js';
 
 export { registrableDomain };
@@ -18,12 +18,14 @@ function context(scan) {
 
   /** @type {Map<string, {company, category, aliases, hosts: string[]}>} */
   const trackers = new Map();
-  for (const host of thirdPartyHosts) {
-    const info = lookupHost(host);
-    if (!info) continue;
+  const add = (info, host) => {
+    if (!info) return;
     if (!trackers.has(info.company)) trackers.set(info.company, { ...info, hosts: [] });
-    trackers.get(info.company).hosts.push(host);
-  }
+    const t = trackers.get(info.company);
+    if (!t.hosts.includes(host)) t.hosts.push(host);
+  };
+  for (const host of thirdPartyHosts) add(lookupHost(host), host);
+  for (const src of scan.page.scripts) if (isThirdParty(hostOf(src))) add(lookupScript(src), hostOf(src));
 
   const trackingCookies = scan.cookies
     .map((c) => ({ ...c, company: lookupCookie(c.name) }))

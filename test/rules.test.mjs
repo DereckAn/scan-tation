@@ -56,3 +56,12 @@ test('two sites on github.io are third parties to each other', () => {
   scan.requests = [{ host: 'bob.github.io', type: 'script' }];
   assert.ok(ids(analyze(scan, { now })).includes('third-parties'));
 });
+
+test('gtag AW- id is Google Ads; "sign in with Google" discloses nothing', () => {
+  const scan = load('clean');
+  scan.page.scripts = ['https://www.googletagmanager.com/gtag/js?id=AW-1', 'https://www.googletagmanager.com/gtag/js?id=G-1'];
+  scan.policy.text += ' Sign in with Google or a magic link.';
+  const report = analyze(scan, { now });
+  assert.deepEqual(report.trackers.map((t) => t.company).sort(), ['Google Ads', 'Google Analytics']);
+  assert.deepEqual(report.findings.find((f) => f.id === 'undisclosed').companies.sort(), ['Google Ads', 'Google Analytics']);
+});

@@ -5,10 +5,11 @@ import GENERATED from './trackers.generated.js';
 // aliases: words that count as "the policy mentions this company".
 
 const COMPANIES = [
-  { company: 'Google Ads', category: 'ads', aliases: ['google'], domains: [
+  // Plain "google" is not enough: policies say "sign in with Google" without disclosing ads or analytics.
+  { company: 'Google Ads', category: 'ads', aliases: ['google ads', 'google adwords', 'google adsense', 'doubleclick', 'google marketing platform', 'google advertising'], domains: [
     'doubleclick.net', 'googleadservices.com', 'googlesyndication.com', 'googletagservices.com',
     'adservice.google.com', 'pagead2.googlesyndication.com', 'googleads.g.doubleclick.net', 'ads.google.com'] },
-  { company: 'Google Analytics', category: 'analytics', aliases: ['google analytics', 'google'], domains: [
+  { company: 'Google Analytics', category: 'analytics', aliases: ['google analytics', 'google tag manager', 'google tag', 'google signals'], domains: [
     'google-analytics.com', 'analytics.google.com', 'googletagmanager.com', 'region1.google-analytics.com'] },
   { company: 'Meta', category: 'ads', aliases: ['meta', 'facebook', 'instagram'], domains: [
     'facebook.net', 'facebook.com', 'connect.facebook.net', 'fbcdn.net', 'instagram.com', 'fbsbx.com'] },
@@ -38,7 +39,7 @@ const COMPANIES = [
   { company: 'Quantcast', category: 'ads', aliases: ['quantcast'], domains: ['quantserve.com', 'quantcount.com'] },
   { company: 'AdRoll', category: 'ads', aliases: ['adroll'], domains: ['adroll.com'] },
   { company: 'Yahoo', category: 'ads', aliases: ['yahoo'], domains: ['ads.yahoo.com', 'analytics.yahoo.com', 'yimg.com'] },
-  { company: 'Cometly', category: 'marketing', aliases: ['cometly'], domains: ['cometly.com'] },
+  { company: 'Cometly', category: 'marketing', aliases: ['cometly'], domains: ['cometly.com', 'cometlytrack.com'] },
   { company: 'Hotjar', category: 'session-replay', aliases: ['hotjar'], domains: ['hotjar.com', 'hotjar.io'] },
   { company: 'FullStory', category: 'session-replay', aliases: ['fullstory'], domains: ['fullstory.com'] },
   { company: 'LogRocket', category: 'session-replay', aliases: ['logrocket'], domains: ['logrocket.io', 'lr-ingest.io', 'lr-in.com'] },
@@ -80,10 +81,25 @@ const COMPANIES = [
   { company: 'Triple Whale', category: 'marketing', aliases: ['triple whale'], domains: ['triplewhale.com'] },
   { company: 'Rewardful', category: 'marketing', aliases: ['rewardful'], domains: ['rewardful.com', 'getrewardful.com'] },
   { company: 'Calendly', category: 'marketing', aliases: ['calendly'], domains: ['calendly.com'] },
-  { company: 'YouTube', category: 'social', aliases: ['youtube', 'google'], domains: ['youtube.com', 'youtube-nocookie.com', 'ytimg.com'] },
+  { company: 'YouTube', category: 'social', aliases: ['youtube'], domains: ['youtube.com', 'youtube-nocookie.com', 'ytimg.com'] },
   { company: 'Vimeo', category: 'social', aliases: ['vimeo'], domains: ['vimeo.com', 'vimeocdn.com'] },
   { company: 'AddThis', category: 'social', aliases: ['addthis'], domains: ['addthis.com'] },
   { company: 'ShareThis', category: 'social', aliases: ['sharethis'], domains: ['sharethis.com'] },
+  // Ad tech seen on news sites (edition.cnn.com, Dec 2026).
+  { company: 'Permutive', category: 'ads', aliases: ['permutive'], domains: ['permutive.app', 'permutive.com'] },
+  { company: 'Magnite (Rubicon)', category: 'ads', aliases: ['magnite', 'rubicon'], domains: ['rubiconproject.com', 'magnite.com'] },
+  { company: 'Integral Ad Science', category: 'ads', aliases: ['integral ad science', 'ias'], domains: ['adsafeprotected.com', 'iasds01.com'] },
+  { company: 'Bombora', category: 'marketing', aliases: ['bombora'], domains: ['ml314.com'] },
+  { company: 'Piano', category: 'analytics', aliases: ['piano', 'cxense', 'tinypass'], domains: ['piano.io', 'tinypass.com', 'cxense.com'] },
+  { company: 'FreeWheel', category: 'ads', aliases: ['freewheel'], domains: ['stickyadstv.com', 'fwmrm.net'] },
+  { company: 'Zeta Global', category: 'marketing', aliases: ['zeta'], domains: ['rezync.com', 'zetaglobal.net'] },
+  { company: 'Blockthrough', category: 'ads', aliases: ['blockthrough'], domains: ['btloader.com'] },
+  { company: 'Index Exchange', category: 'ads', aliases: ['index exchange'], domains: ['casalemedia.com', 'indexww.com'] },
+  { company: 'PubMatic', category: 'ads', aliases: ['pubmatic'], domains: ['pubmatic.com'] },
+  { company: 'OpenX', category: 'ads', aliases: ['openx'], domains: ['openx.net'] },
+  { company: 'Lotame', category: 'ads', aliases: ['lotame'], domains: ['crwdcntrl.net'] },
+  { company: 'LiveRamp', category: 'ads', aliases: ['liveramp'], domains: ['rlcdn.com', 'liveramp.com'] },
+  { company: 'ID5', category: 'ads', aliases: ['id5'], domains: ['id5-sync.com'] },
   { company: 'Disqus', category: 'social', aliases: ['disqus'], domains: ['disqus.com', 'disquscdn.com'] },
 ];
 
@@ -123,6 +139,12 @@ export function lookupHost(host) {
     }
   }
   return null;
+}
+
+/** Tracker from a script URL: the gtag loader serves Analytics (G-…) and Ads (AW-…) from one host. */
+export function lookupScript(src) {
+  if (/googletagmanager\.com\/gtag\/js\?(.*&)?id=(AW|DC)-/i.test(src)) return BY_COMPANY.get('Google Ads');
+  try { return lookupHost(new URL(src).hostname); } catch { return null; }
 }
 
 /** Company for a tracking cookie name, or null. */
