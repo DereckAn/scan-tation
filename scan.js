@@ -107,33 +107,53 @@ export function readDoc(html, baseUrl, linkRe) {
   return { text: (root?.textContent ?? '').replace(/\s+/g, ' ').trim(), next };
 }
 
-// Client-rendered policies (React shells etc.) fetch as almost no text.
-// Open the page in a background tab, let it render, read the main content, close it.
+// Client-rendered policies (React shells, OneTrust notices) fetch as almost no text.
+// Open the page in a background tab and read its main content until the text stops growing:
+// CNN's policy is injected ~0.8 s after load, and inactive tabs run slower than that.
+const POLL_MS = 500;
+const MAX_WAIT_MS = 10_000;
+
 async function renderedIfThin(doc) {
   if (doc.text.length >= THIN || !doc.status || doc.status >= 400) return doc;
   let tabId;
   try {
     ({ id: tabId } = await chrome.tabs.create({ url: doc.url, active: false }));
-    await new Promise((resolve) => {
-      const timer = setTimeout(done, 10_000);
-      function done() { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(onUpdated); resolve(); }
-      function onUpdated(id, info) { if (id === tabId && info.status === 'complete') setTimeout(done, 1500); }
-      chrome.tabs.onUpdated.addListener(onUpdated);
-    });
-    const [res] = await chrome.scripting.executeScript({
-      target: { tabId },
-      // Runs in the throwaway tab, so removing its menus is harmless.
-      func: () => {
-        const root = document.querySelector('main, [role=main], article') ?? document.body;
-        root?.querySelectorAll(root === document.body ? 'nav, header, footer, aside, [role=navigation], [role=banner], [role=contentinfo]' : 'nav, aside, [role=navigation]').forEach((el) => el.remove());
-        return root?.innerText ?? '';
-      },
-    });
-    const text = (res?.result ?? '').replace(/\s+/g, ' ').trim();
+    let text = '';
+    let unchanged = 0;
+    const deadline = Date.now() + MAX_WAIT_MS;
+    // Done when long enough and steady for 1 s, or steady for 3 s (a page that really is short).
+    while (Date.now() < deadline && !(text.length >= THIN && unchanged >= 2) && unchanged < 6) {
+      await new Promise((r) => setTimeout(r, POLL_MS));
+      const next = await readTab(tabId);
+      unchanged = next.length === text.length ? unchanged + 1 : 0;
+      text = next;
+    }
     return text.length > doc.text.length ? { ...doc, text, source: 'rendered' } : doc;
   } catch {
     return doc;
   } finally {
     if (tabId !== undefined) chrome.tabs.remove(tabId).catch(() => {});
+  }
+}
+
+// Main content text of a tab, without its menus. Read-only: the page may still be rendering.
+async function readTab(tabId) {
+  try {
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId },
+      func: () => {
+        const root = document.querySelector('main, [role=main], article') ?? document.body;
+        if (!root) return '';
+        const menus = root === document.body
+          ? 'nav, header, footer, aside, [role=navigation], [role=banner], [role=contentinfo]'
+          : 'nav, aside, [role=navigation]';
+        let text = root.innerText;
+        for (const el of root.querySelectorAll(menus)) text = text.replace(el.innerText, ' ');
+        return text;
+      },
+    });
+    return (res?.result ?? '').replace(/\s+/g, ' ').trim();
+  } catch {
+    return ''; // not committed yet, or an error page
   }
 }
