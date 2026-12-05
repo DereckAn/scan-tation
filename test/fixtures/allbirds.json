@@ -1,0 +1,330 @@
+{
+  "pageUrl": "https://www.allbirds.com/",
+  "protocol": "https:",
+  "requests": [
+    {
+      "host": "a.clarity.ms",
+      "type": "other"
+    },
+    {
+      "host": "adsagentclientafd-b7hqhjdrf3fpeqh2.b01.azurefd.net",
+      "type": "other"
+    },
+    {
+      "host": "adsagentserverprod-ekd5fygyhpbvh9bd.b01.azurefd.net",
+      "type": "other"
+    },
+    {
+      "host": "alb.reddit.com",
+      "type": "other"
+    },
+    {
+      "host": "allbirds.attn.tv",
+      "type": "other"
+    },
+    {
+      "host": "allbirds.pxf.io",
+      "type": "other"
+    },
+    {
+      "host": "analytics-ipv6.tiktokw.us",
+      "type": "other"
+    },
+    {
+      "host": "analytics.google.com",
+      "type": "other"
+    },
+    {
+      "host": "analytics.tiktok.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.cookielaw.org",
+      "type": "other"
+    },
+    {
+      "host": "cdn.shopify.com",
+      "type": "other"
+    },
+    {
+      "host": "ct.pinterest.com",
+      "type": "other"
+    },
+    {
+      "host": "extensions.shopifycdn.com",
+      "type": "other"
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "id-shop.govx.com",
+      "type": "other"
+    },
+    {
+      "host": "jointrybe.com",
+      "type": "other"
+    },
+    {
+      "host": "khmms.allbirds.com",
+      "type": "other"
+    },
+    {
+      "host": "otlp-http-production.shopifysvc.com",
+      "type": "other"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "type": "other"
+    },
+    {
+      "host": "s.pinimg.com",
+      "type": "other"
+    },
+    {
+      "host": "shop.app",
+      "type": "other"
+    },
+    {
+      "host": "shopify-cdn.getredo.com",
+      "type": "other"
+    },
+    {
+      "host": "shopify-gtm-suite.getelevar.com",
+      "type": "other"
+    },
+    {
+      "host": "shopify-server.getredo.com",
+      "type": "other"
+    },
+    {
+      "host": "weareallbirds.myshopify.com",
+      "type": "other"
+    },
+    {
+      "host": "www.allbirds.com",
+      "type": "main_frame"
+    },
+    {
+      "host": "www.clarity.ms",
+      "type": "other"
+    },
+    {
+      "host": "www.facebook.com",
+      "type": "other"
+    },
+    {
+      "host": "www.google.com",
+      "type": "other"
+    },
+    {
+      "host": "www.google.com.mx",
+      "type": "other"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "_shopify_essential",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "_shopify_analytics",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "_shopify_marketing",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "localization",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "cart_currency",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "_clck",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attentive_id",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attentive_session_id",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attentive_cco",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "cart",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "__attentive_ss_referrer",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attentive_dv",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attn_shp_cid",
+      "domain": "www.allbirds.com"
+    },
+    {
+      "name": "_attn_bopd_",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_ga",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_gcl_au",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_fbp",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_attn_",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attentive_pv",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_rdt_uuid",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_pin_unauth",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_ga_KB1068K0E6",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_tt_enable_cookie",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_ttp",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "IR_13831",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "IR_PI",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_shopify_cmp",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "_clsk",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "ttcsid",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "ttcsid_C605T0O68TKST8M2ROJ0",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__attn_eat_id",
+      "domain": ".allbirds.com"
+    },
+    {
+      "name": "__cf_bm",
+      "domain": ".www.allbirds.com"
+    },
+    {
+      "name": "irld",
+      "domain": "allbirds.pxf.io"
+    },
+    {
+      "name": "_pinterest_ct_ua",
+      "domain": ".ct.pinterest.com"
+    },
+    {
+      "name": "_shop_app_essential",
+      "domain": ".shop.app"
+    },
+    {
+      "name": "CLID",
+      "domain": "www.clarity.ms"
+    }
+  ],
+  "page": {
+    "forms": [
+      "https://www.allbirds.com/contact#contact_form"
+    ],
+    "hasConsentBanner": false,
+    "iframes": [
+      {
+        "hidden": true,
+        "src": "https://www.allbirds.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/app/web-pixel-958529616@3eea496712de2301a73921c20e2e26bf/sandbox/modern/"
+      },
+      {
+        "hidden": true,
+        "src": "https://www.allbirds.com/web-pixels@d4a53066w2b0955a2p2349baaeme3f4b52d/app/web-pixel-shopify-custom-pixel@0540/sandbox/modern/"
+      }
+    ],
+    "policyLinks": [],
+    "inlineDocs": [
+      {
+        "kind": "privacy",
+        "id": "modal-privacy-policy"
+      },
+      {
+        "kind": "terms",
+        "id": "modal-terms-of-service"
+      }
+    ],
+    "scripts": [
+      "https://utt.impactcdn.com/A2840043-f763-41d9-b989-637b09feea141.js",
+      "https://ct.pinterest.com/static/ct/token_create.js",
+      "https://cdn.attn.tv/allbirds/dtag.js?shop=weareallbirds.myshopify.com",
+      "https://id-shop.govx.com/app/weareallbirds.myshopify.com/govx.js",
+      "https://analytics.tiktok.com/i18n/pixel/events.js?sdkid=C605T0O68TKST8M2ROJ0&lib=ttq",
+      "https://s.pinimg.com/ct/core.js",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://www.googletagmanager.com/gtag/js?id=G-KB1068K0E6",
+      "https://cdn.cookielaw.org/consent/undefined/OtAutoBlock.js",
+      "https://www.googletagmanager.com/gtag/js?id=AW-935878905",
+      "https://scripts.clarity.ms/0.8.80-beta/clarity.js",
+      "https://www.clarity.ms/tag/yrlg0i3snv?ref=shopify",
+      "https://www.googletagmanager.com/gtm.js?id=GTM-TH8KRSBJ",
+      "https://shopify-extension.getredo.com/v/2.292513/main.js",
+      "https://khmms.allbirds.com/allbirds/load",
+      "https://www.allbirds.com/cdn/shopifycloud/privacy-banner/privacy-banner.js",
+      "https://cdn.shopify.com/storefront/standard-actions.js"
+    ]
+  },
+  "policy": {
+    "url": "https://www.allbirds.com/#modal-privacy-policy",
+    "status": 200,
+    "source": "inline",
+    "text": "Privacy policy AB Dnam, LLC, doing business as Allbirds (together with its affiliates, \"Allbirds\"). [Excerpt of the in-page policy, ~40,000 chars: the sentences that name companies, selling, deletion and opt-outs.] If you would like to opt out of the Technologies we employ, you may do so by blocking, deleting, or disabling them as your browser or device permits. You can also choose not to be included in Google Analytics at https://tools.google.com/dlpage/gaoptout. We do not sell personal information in exchange for money. You may also deactivate or delete your account by emailing help@allbirds.com."
+  },
+  "terms": {
+    "url": "https://www.allbirds.com/#modal-terms-of-service",
+    "status": 200,
+    "source": "inline",
+    "text": "Terms of service Last Updated: August 6, 2026 (trimmed)."
+  }
+}

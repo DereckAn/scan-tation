@@ -17,7 +17,7 @@ const COMPANIES = [
   { company: 'LinkedIn', category: 'ads', aliases: ['linkedin'], domains: [
     'linkedin.com', 'licdn.com', 'ads.linkedin.com', 'px.ads.linkedin.com', 'snap.licdn.com'] },
   { company: 'TikTok', category: 'ads', aliases: ['tiktok', 'bytedance'], domains: [
-    'tiktok.com', 'analytics.tiktok.com', 'tiktokcdn.com', 'byteoversea.com'] },
+    'tiktok.com', 'analytics.tiktok.com', 'tiktokcdn.com', 'byteoversea.com', 'tiktokw.us'] },
   { company: 'X (Twitter)', category: 'ads', aliases: ['twitter', 'x corp'], domains: [
     'ads-twitter.com', 'static.ads-twitter.com', 'analytics.twitter.com', 't.co', 'twitter.com', 'x.com'] },
   { company: 'Microsoft Ads', category: 'ads', aliases: ['microsoft', 'bing'], domains: [
@@ -141,6 +141,11 @@ const COMPANIES = [
   { company: 'Neustar (TransUnion)', category: 'ads', aliases: ['neustar', 'transunion'], domains: ['agkn.com'] },
   { company: 'Tapad', category: 'ads', aliases: ['tapad'], domains: ['tapad.com'] },
   { company: 'MediaMath', category: 'ads', aliases: ['mediamath'], domains: ['mathtag.com'] },
+  // Shopify-store tools (allbirds.com, Dec 2026). "impact" alone is too common a word to be an alias.
+  { company: 'Attentive', category: 'marketing', aliases: ['attentive'], domains: ['attn.tv', 'attentivemobile.com'] },
+  { company: 'Impact', category: 'marketing', aliases: ['impact.com', 'impact radius', 'impact tech'], domains: ['pxf.io', 'impactcdn.com', 'impact.com', 'sjv.io', 'ojrq.net'] },
+  { company: 'Elevar', category: 'marketing', aliases: ['elevar'], domains: ['getelevar.com'] },
+  { company: 'Shopify', category: 'analytics', aliases: ['shopify'], domains: ['shop.app', 'shopifysvc.com'] },
   { company: 'Wunderkind', category: 'marketing', aliases: ['wunderkind', 'bounce exchange', 'bouncex'], domains: ['bounceexchange.com', 'bouncex.net', 'wknd.ai'] },
   { company: 'Wayfair', category: 'marketing', aliases: ['wayfair'], domains: ['t.wayfair.com'] },
   { company: 'Nielsen', category: 'analytics', aliases: ['nielsen'], domains: ['imrworldwide.com', 'nielsen.com'] },
@@ -166,6 +171,11 @@ const COOKIES = {
   'mp_*': 'Mixpanel', 'amp_*': 'Amplitude', 'ph_*': 'PostHog',
   'comet_*': 'Cometly', '_mkto_trk': 'Marketo', '_fs_*': 'FullStory', 'fs_uid': 'FullStory',
   'ar_debug': 'Google Ads', '__Secure-3PSID': 'Google Ads',
+  // Shopify-store tools (allbirds.com, Dec 2026).
+  '_tt_enable_cookie': 'TikTok', 'ttcsid*': 'TikTok', 'CLID': 'Microsoft Clarity',
+  '__attentive_*': 'Attentive', '_attn_*': 'Attentive', '__attn_*': 'Attentive',
+  'IR_*': 'Impact', 'irld': 'Impact',
+  '_shopify_analytics': 'Shopify', '_shopify_marketing': 'Shopify', '_shopify_y': 'Shopify', '_shopify_s': 'Shopify',
 };
 
 const index = (list) => new Map(list.flatMap(({ domains, ...info }) => domains.map((d) => [d, info])));

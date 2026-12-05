@@ -140,3 +140,19 @@ test("a tracker's cookie counts as proof it loaded", () => {
   assert.equal(report.findings.find((f) => f.id === 'tracking-cookies').title, '4 tracking cookies set without asking');
   assert.match(report.findings.find((f) => f.id === 'unconfirmed').detail, /^Cometly is on the page/);
 });
+
+// Real Chrome scan of allbirds.com, Dec 5 2026: a Shopify store whose policy lives in an in-page
+// modal (excerpt kept here). Cookies are the real names; the policy names only Google.
+test('allbirds: Shopify-store trackers and cookies are known; inline policy is read', () => {
+  const report = analyze(load('allbirds'), { now });
+  const companies = report.trackers.map((t) => t.company);
+  for (const c of ['Attentive', 'Impact', 'Elevar', 'Shopify', 'Microsoft Clarity', 'TikTok', 'Pinterest', 'Reddit'])
+    assert.ok(companies.includes(c), c);
+  assert.ok(ids(report).includes('session-replay')); // Clarity
+  assert.ok(!ids(report).includes('no-policy'));
+  assert.ok(!report.findings.find((f) => f.id === 'undisclosed').companies.includes('Google Analytics'));
+  const cookies = report.findings.find((f) => f.id === 'tracking-cookies');
+  assert.equal(cookies.level, 'warn');
+  assert.ok(Number.parseInt(cookies.title, 10) >= 25, cookies.title);
+  assert.match(report.summary, /^Loads 11 trackers before any consent; the privacy policy names only 1 of them\.$/);
+});
