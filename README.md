@@ -26,6 +26,19 @@ To work on the popup UI without Chrome, serve the folder and open a recorded sca
 npm test
 ```
 
+## Bigger tracker list
+
+`trackers.js` is hand-curated. To add Disconnect's list on top, download
+[`services.json`](https://github.com/disconnectme/disconnect-tracking-protection) and run:
+
+```bash
+npm run gen:trackers -- path/to/services.json
+```
+
+That writes `trackers.generated.js`; curated entries still win. **Licence:** Disconnect's list
+(like DuckDuckGo's Tracker Radar) is CC BY-NC-SA 4.0: fine for personal, non-commercial use,
+attribution required, and a build that ships it must use the same licence. Check before selling.
+
 ## Docs
 
 - [PLAN.md](PLAN.md): scope, rules and phases

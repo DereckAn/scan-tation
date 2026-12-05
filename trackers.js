@@ -1,3 +1,5 @@
+import GENERATED from './trackers.generated.js';
+
 // Hand-curated tracker list. Pure data + lookups, no Chrome APIs.
 // Categories: ads, analytics, session-replay, social, marketing.
 // aliases: words that count as "the policy mentions this company".
@@ -105,19 +107,20 @@ const COOKIES = {
   'ar_debug': 'Google Ads', '__Secure-3PSID': 'Google Ads',
 };
 
-const BY_DOMAIN = new Map();
-const BY_COMPANY = new Map();
-for (const { domains, ...info } of COMPANIES) {
-  BY_COMPANY.set(info.company, info);
-  for (const d of domains) BY_DOMAIN.set(d, info);
-}
+const index = (list) => new Map(list.flatMap(({ domains, ...info }) => domains.map((d) => [d, info])));
+// Curated is searched at every level first, so it wins even over a more specific generated domain.
+const CURATED = index(COMPANIES);
+const LISTS = [CURATED, index(GENERATED)];
+const BY_COMPANY = new Map([...GENERATED, ...COMPANIES].map(({ domains, ...info }) => [info.company, info]));
 
 /** px.ads.linkedin.com → ads.linkedin.com → linkedin.com. Returns {company, category, aliases} or null. */
 export function lookupHost(host) {
   const labels = host.toLowerCase().replace(/\.$/, '').split('.');
-  for (let i = 0; i < labels.length - 1; i++) {
-    const hit = BY_DOMAIN.get(labels.slice(i).join('.'));
-    if (hit) return hit;
+  for (const map of LISTS) {
+    for (let i = 0; i < labels.length - 1; i++) {
+      const hit = map.get(labels.slice(i).join('.'));
+      if (hit) return hit;
+    }
   }
   return null;
 }
