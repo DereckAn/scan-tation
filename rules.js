@@ -30,18 +30,22 @@ function context(scan) {
   // A tracker whose script is on the page but whose host never shows up in the request log was
   // stopped by the browser (Brave Shields, uBlock...). Only trust that when the log saw the page
   // load itself; otherwise the log may just have started late.
+  const trackingCookies = scan.cookies
+    .map((c) => ({ ...c, company: lookupCookie(c.name) }))
+    .filter((c) => c.company);
+
   const requested = new Set(scan.requests.map((r) => r.host));
+  // A tracker's own cookie (_ga, _fbp, _gcl_au...) proves its script ran, even when the request
+  // log started late (worker asleep, extension just reloaded).
+  const withCookie = new Set(trackingCookies.map((c) => c.company));
   const logComplete = scan.requests.some((r) => r.type === 'main_frame');
   // Only a <script> tag is evidence: ad-sync iframes are often still loading when the scan runs.
   const scriptHosts = new Set(scan.page.scripts.map(hostOf));
   for (const t of trackers.values()) {
-    t.status = t.hosts.some((h) => requested.has(h)) ? 'loaded'
+    t.status = t.hosts.some((h) => requested.has(h)) || withCookie.has(t.company) ? 'loaded'
       : logComplete && t.hosts.some((h) => scriptHosts.has(h)) ? 'blocked' : 'unknown';
   }
 
-  const trackingCookies = scan.cookies
-    .map((c) => ({ ...c, company: lookupCookie(c.name) }))
-    .filter((c) => c.company);
 
   return {
     site,
@@ -94,11 +98,11 @@ const RULES = [
     const out = [];
     if (blocked.length) out.push({
       level: 'info', id: 'blocked', title: `Your browser blocked ${plural(blocked.length, 'tracker')}`,
-      detail: `${list(blocked.map((t) => t.company))} are on the page but never loaded, so a blocker (Brave Shields, uBlock...) stopped them. Visitors without one get tracked.`,
+      detail: `${list(blocked.map((t) => t.company))} ${blocked.length === 1 ? 'is' : 'are'} on the page but never loaded, so a blocker (Brave Shields, uBlock...) stopped them. Visitors without one get tracked.`,
     });
     if (unknown.length && !scan.requests.some((r) => r.type === 'main_frame')) out.push({
       level: 'info', id: 'unconfirmed', title: `${plural(unknown.length, 'tracker')} not seen loading`,
-      detail: `${list(unknown.map((t) => t.company))} are on the page, but the request log started after it loaded. Use Reload & rescan to see which ones load.`,
+      detail: `${list(unknown.map((t) => t.company))} ${unknown.length === 1 ? 'is' : 'are'} on the page, but the request log started after it loaded. Use Reload & rescan to see which ones load.`,
     });
     return out;
   },

@@ -124,3 +124,19 @@ test('cnn in Chrome: ad tech is known, loaded, and mostly not named in the polic
   assert.equal(report.verdict, 'careful');
   assert.match(report.summary, /^Loads \d+ trackers; the privacy policy names only 1 of them\.$/);
 });
+
+// Real Chrome rescan of ai.lounge.ai right after the extension was reloaded: the request log
+// caught only two requests, but _ga, _gcl_au and _fbp show those trackers ran.
+test("a tracker's cookie counts as proof it loaded", () => {
+  const scan = load('lounge');
+  scan.requests = [{ host: 'ai.lounge.ai', type: 'xmlhttprequest' }, { host: 'px.ads.linkedin.com', type: 'xmlhttprequest' }];
+  scan.cookies = [['_ga_SQSWC32TRK', '.lounge.ai'], ['_ga', '.lounge.ai'], ['lg-origin', 'ai.lounge.ai'], ['_gcl_au', '.lounge.ai'],
+    ['_fbp', '.lounge.ai'], ['lg-anon', 'ai.lounge.ai'], ['__cf_bm', '.auth.lounge.ai']].map(([name, domain]) => ({ name, domain }));
+  const report = analyze(scan, { now });
+  const status = Object.fromEntries(report.trackers.map((t) => [t.company, t.status]));
+  assert.deepEqual(status, {
+    'Google Ads': 'loaded', 'Google Analytics': 'loaded', Meta: 'loaded', LinkedIn: 'loaded', Cometly: 'unknown',
+  });
+  assert.equal(report.findings.find((f) => f.id === 'tracking-cookies').title, '4 tracking cookies set without asking');
+  assert.match(report.findings.find((f) => f.id === 'unconfirmed').detail, /^Cometly is on the page/);
+});
