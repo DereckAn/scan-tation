@@ -8,7 +8,7 @@ export async function scanTab(tab) {
   const [requests, page] = await Promise.all([requestLog(tab.id), collectPage(tab.id)]);
   const [cookies, policy, terms] = await Promise.all([
     cookieNames([url.hostname, ...requests.map((r) => r.host)], `${url.protocol}//${registrableDomain(url.hostname)}`),
-    fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']),
+    fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']).then(renderedIfThin),
     fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
   ]);
   return {
@@ -54,7 +54,7 @@ async function fetchDoc(links, kind, origin, fallbacks) {
     try {
       const res = await fetch(url, { credentials: 'omit', redirect: 'follow' });
       const text = res.ok ? htmlToText(await res.text()) : '';
-      last = { url: res.url || url, status: res.status, text };
+      last = { url: res.url || url, status: res.status, text, source: 'fetched' };
       if (text) return last;
     } catch {
       last = { url, status: null, text: '' };
@@ -68,4 +68,28 @@ export function htmlToText(html) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
   doc.querySelectorAll('script, style, noscript, template, svg').forEach((el) => el.remove());
   return (doc.body?.textContent ?? '').replace(/\s+/g, ' ').trim();
+}
+
+// Client-rendered policies (React shells etc.) fetch as almost no text.
+// Open the page in a background tab, let it render, read innerText, close it.
+const THIN = 500;
+async function renderedIfThin(doc) {
+  if (doc.text.length >= THIN || !doc.status || doc.status >= 400) return doc;
+  let tabId;
+  try {
+    ({ id: tabId } = await chrome.tabs.create({ url: doc.url, active: false }));
+    await new Promise((resolve) => {
+      const timer = setTimeout(done, 10_000);
+      function done() { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(onUpdated); resolve(); }
+      function onUpdated(id, info) { if (id === tabId && info.status === 'complete') setTimeout(done, 1000); }
+      chrome.tabs.onUpdated.addListener(onUpdated);
+    });
+    const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: () => document.body?.innerText ?? '' });
+    const text = (res?.result ?? '').replace(/\s+/g, ' ').trim();
+    return text.length > doc.text.length ? { ...doc, text, source: 'rendered' } : doc;
+  } catch {
+    return doc;
+  } finally {
+    if (tabId !== undefined) chrome.tabs.remove(tabId).catch(() => {});
+  }
 }

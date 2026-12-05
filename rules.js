@@ -96,7 +96,8 @@ const RULES = [
     const missing = ctx.trackers.filter((t) => !t.aliases.some((a) => mentions(ctx.policyText, a)));
     return missing.length ? [{
       level: 'bad', id: 'undisclosed', title: `Policy doesn't mention ${plural(missing.length, 'tracker')}`,
-      detail: `The privacy policy never names ${list(missing.map((t) => t.company))}.`,
+      detail: `The privacy policy never names ${list(missing.map((t) => t.company))}.`
+        + (scan.policy.source === 'rendered' ? ' (Policy read from the rendered page.)' : ''),
       companies: missing.map((t) => t.company),
     }] : [];
   },
