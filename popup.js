@@ -91,3 +91,11 @@ function render(report, scan) {
 
   $('raw').textContent = JSON.stringify(scan, null, 2);
 }
+
+// Outside the extension, ?fixture=lounge renders a recorded scan (UI work without Chrome).
+const fixture = new URLSearchParams(location.search).get('fixture');
+if (!tab && fixture) {
+  const scan = await (await fetch(`test/fixtures/${fixture}.json`)).json();
+  $('site').textContent = new URL(scan.pageUrl).host;
+  render(analyze(scan), scan);
+}

@@ -17,6 +17,9 @@ click **Load unpacked**, and pick this folder. Pin the extension and click its i
 Run `npm run build` again after changing `popup.js`, then click the reload icon on the
 extension's card. Other files only need the reload.
 
+To work on the popup UI without Chrome, serve the folder and open a recorded scan:
+`python3 -m http.server 5173`, then `http://localhost:5173/popup.html?fixture=lounge`.
+
 ## Test
 
 ```bash
