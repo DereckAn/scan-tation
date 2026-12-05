@@ -20,6 +20,14 @@ extension's card. Other files only need the reload.
 To work on the popup UI without Chrome, serve the folder and open a recorded scan:
 `python3 -m http.server 5173`, then `http://localhost:5173/popup.html?fixture=lounge`.
 
+## Blockers
+
+Brave Shields, uBlock and similar blockers stop requests before an extension can see them. scan-tation
+still lists trackers whose `<script>` tags are on the page, marked **blocked by your browser**, so you
+see what the site tries to do to visitors without a blocker. A privacy policy that a blocked script
+fills in (CNN's is loaded by OneTrust) shows as **couldn't be read** instead of missing. For a full
+picture, scan in a browser profile without blockers and use **Reload & rescan**.
+
 ## Test
 
 ```bash

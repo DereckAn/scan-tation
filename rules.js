@@ -27,6 +27,15 @@ function context(scan) {
   for (const host of thirdPartyHosts) add(lookupHost(host), host);
   for (const src of scan.page.scripts) if (isThirdParty(hostOf(src))) add(lookupScript(src), hostOf(src));
 
+  // A tracker whose script is on the page but whose host never shows up in the request log was
+  // stopped by the browser (Brave Shields, uBlock...). Only trust that when the log saw the page
+  // load itself; otherwise the log may just have started late.
+  const requested = new Set(scan.requests.map((r) => r.host));
+  const logComplete = scan.requests.some((r) => r.type === 'main_frame');
+  for (const t of trackers.values()) {
+    t.status = t.hosts.some((h) => requested.has(h)) ? 'loaded' : logComplete ? 'blocked' : 'unknown';
+  }
+
   const trackingCookies = scan.cookies
     .map((c) => ({ ...c, company: lookupCookie(c.name) }))
     .filter((c) => c.company);
@@ -71,8 +80,24 @@ const RULES = [
     const found = ctx.trackers.filter((t) => t.category !== 'session-replay');
     return found.length ? [{
       level: 'warn', id: 'trackers', title: `${plural(found.length, 'tracker')} on this page`,
-      detail: found.map((t) => `${t.company} (${t.category})`).join(', ') + '.',
+      detail: found.map((t) => `${t.company} (${t.category}${t.status === 'blocked' ? ', blocked' : ''})`).join(', ') + '.',
     }] : [];
+  },
+
+  // 3b. Trackers the browser blocked, or that the log can't confirm
+  (scan, ctx) => {
+    const blocked = ctx.trackers.filter((t) => t.status === 'blocked');
+    const unknown = ctx.trackers.filter((t) => t.status === 'unknown');
+    const out = [];
+    if (blocked.length) out.push({
+      level: 'info', id: 'blocked', title: `Your browser blocked ${plural(blocked.length, 'tracker')}`,
+      detail: `${list(blocked.map((t) => t.company))} are on the page but never loaded, so a blocker (Brave Shields, uBlock...) stopped them. Visitors without one get tracked.`,
+    });
+    if (unknown.length) out.push({
+      level: 'info', id: 'unconfirmed', title: `${plural(unknown.length, 'tracker')} not seen loading`,
+      detail: `${list(unknown.map((t) => t.company))} are on the page, but the request log started after it loaded. Use Reload & rescan to see which ones load.`,
+    });
+    return out;
   },
 
   // 4. Session replay
@@ -107,13 +132,21 @@ const RULES = [
     }] : [];
   },
 
-  // 7. No privacy policy
-  (scan, ctx) => ctx.policyText.length >= POLICY_MIN ? [] : [{
-    level: 'bad', id: 'no-policy', title: 'No privacy policy found',
-    detail: scan.policy?.url
-      ? `Tried ${scan.policy.url} (${scan.policy.status ?? 'no response'}) and found no readable policy.`
-      : 'No privacy policy link on the page and none at the usual addresses.',
-  }],
+  // 7. No privacy policy, or a policy page whose text never appeared
+  (scan, ctx) => {
+    if (ctx.policyText.length >= POLICY_MIN) return [];
+    const { url, status } = scan.policy ?? {};
+    if (url && status >= 200 && status < 300) return [{
+      level: 'warn', id: 'policy-unreadable', title: "Privacy policy couldn't be read",
+      detail: `${url} loads, but its text never appeared. It is probably filled in by a script that your browser or a blocker stopped (Brave Shields, uBlock...).`,
+    }];
+    return [{
+      level: 'bad', id: 'no-policy', title: 'No privacy policy found',
+      detail: url
+        ? `Tried ${url} (${status ?? 'no response'}) and found no policy.`
+        : 'No privacy policy link on the page and none at the usual addresses.',
+    }];
+  },
 
   // 8. Red-flag phrases
   (scan, ctx) => {
@@ -203,8 +236,15 @@ function summarize(findings, ctx, scan) {
   const n = ctx.trackers.length;
   const undisclosed = findings.find((f) => f.id === 'undisclosed')?.companies.length ?? 0;
   const noPolicy = findings.some((f) => f.id === 'no-policy');
-  let s = n ? `Loads ${plural(n, 'tracker')}${scan.page.hasConsentBanner ? '' : ' before any consent'}` : 'No known trackers';
+  const unreadable = findings.some((f) => f.id === 'policy-unreadable');
+  const blocked = ctx.trackers.filter((t) => t.status === 'blocked').length;
+  const consent = scan.page.hasConsentBanner ? '' : ' before any consent';
+  let s = !n ? 'No known trackers'
+    : !blocked ? `Loads ${plural(n, 'tracker')}${consent}`
+    : blocked === n ? `Tries to load ${plural(n, 'tracker')}${consent} (your browser blocked all of them)`
+    : `Loads ${plural(n - blocked, 'tracker')}${consent} (your browser blocked ${blocked} more)`;
   if (noPolicy) s += '; no privacy policy could be found';
+  else if (unreadable) s += "; the privacy policy couldn't be read";
   else if (n && undisclosed === n) s += `; the privacy policy mentions none of them`;
   else if (undisclosed) s += `; the privacy policy doesn't mention ${undisclosed} of them`;
   else if (n) s += '; the privacy policy names them';

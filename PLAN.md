@@ -108,7 +108,7 @@ Tracked on the [scan-tation board](https://github.com/users/DereckAn/projects/8)
 | 2. trackers.js + rules.js + test with the lounge.ai fixture | #6 (#7, #8, #9) | ✅ Done |
 | 3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible) | #10 | ✅ Done |
 | 4. Hardening: client-rendered policy fallback, partitioned cookies, more trackers, PSL | #11 (#12–#15) | ✅ Done |
-| 5. Fixes from real scans: policy reading, tracker coverage, rule fixes | #29 (#30–#32) | ✅ Done |
+| 5. Fixes from real scans: policy reading, tracker coverage, rule fixes | #29 (#30–#32), #36, #38 | ✅ Done |
 | Later: Option 2 — Chrome's built-in Gemini Nano for a prose summary | #16 | Backlog |
 
 Workflow: one branch and one PR per issue; parent issues close with their last child's PR.
@@ -122,4 +122,6 @@ Notes:
 ## Known limits (say so in the UI)
 - Sees only what loads in your browser, not what the server does afterwards.
 - Not a malware scanner (VirusTotal lookup could be an optional extra).
-- Your own blockers (uBlock etc.) hide requests → fewer trackers reported.
+- Your own blockers (Brave Shields, uBlock) stop requests before the extension sees them. Trackers
+  whose scripts are on the page but never load are shown as blocked; a policy filled in by a blocked
+  script shows as "couldn't be read".

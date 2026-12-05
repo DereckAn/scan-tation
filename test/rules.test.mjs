@@ -7,7 +7,8 @@ const load = (name) => JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, 
 const now = Date.parse('2026-11-30');
 const ids = (report) => report.findings.map((f) => f.id);
 
-// Real scan of ai.lounge.ai, Dec 5 2026 (Copy scan JSON; policy text as readDoc returns it).
+// Real scan of ai.lounge.ai, Dec 5 2026, in Brave with Shields on (Copy scan JSON; policy text
+// as readDoc returns it). The tracker scripts are on the page but none of them loaded.
 test('lounge.ai: four trackers before consent, none named in the policy', () => {
   const report = analyze(load('lounge'), { now });
   const companies = report.trackers.map((t) => t.company);
@@ -20,19 +21,27 @@ test('lounge.ai: four trackers before consent, none named in the policy', () => 
   for (const g of ['does not sell', 'delete', 'GDPR', 'export']) assert.ok(good.includes(g), g);
   assert.ok(!ids(report).includes('policy-old')); // "Last updated October 2026"
   assert.equal(report.verdict, 'careful');
-  assert.match(report.summary, /before any consent; the privacy policy mentions none of them/);
+  assert.ok(report.trackers.every((t) => t.status === 'blocked'));
+  assert.ok(ids(report).includes('blocked'));
+  assert.equal(report.summary,
+    'Tries to load 5 trackers before any consent (your browser blocked all of them); the privacy policy mentions none of them.');
 });
 
-// Real scan of edition.cnn.com, Dec 5 2026, captured before #30: the policy is a landing page.
-test('cnn: ad tech found, landing page is "no policy" without also "not mentioned"', () => {
+// Real scan of edition.cnn.com, Dec 5 2026, in Brave with Shields on, captured before #30:
+// the policy is a landing page whose text never loaded.
+test('cnn: ad tech found, some blocked; unreadable policy is not "missing" or "not mentioned"', () => {
   const report = analyze(load('cnn'), { now });
   const companies = report.trackers.map((t) => t.company);
   for (const c of ['Permutive', 'Magnite (Rubicon)', 'Integral Ad Science', 'Bombora', 'Piano', 'FreeWheel', 'Google Ads', 'comScore'])
     assert.ok(companies.includes(c), c);
-  assert.ok(ids(report).includes('no-policy'));
+  const status = Object.fromEntries(report.trackers.map((t) => [t.company, t.status]));
+  assert.equal(status.Piano, 'loaded'); // c2.piano.io was requested
+  assert.equal(status.Permutive, 'blocked');
+  assert.ok(ids(report).includes('policy-unreadable'));
+  assert.ok(!ids(report).includes('no-policy'));
   assert.ok(!ids(report).includes('undisclosed'));
   assert.ok(ids(report).includes('hidden-iframe'));
-  assert.equal(report.verdict, 'careful');
+  assert.match(report.summary, /\(your browser blocked \d+ more\); the privacy policy couldn't be read\.$/);
 });
 
 test('unfinished policy is flagged', () => {
@@ -82,4 +91,20 @@ test('gtag AW- id is Google Ads; "sign in with Google" discloses nothing', () =>
   const report = analyze(scan, { now });
   assert.deepEqual(report.trackers.map((t) => t.company).sort(), ['Google Ads', 'Google Analytics']);
   assert.deepEqual(report.findings.find((f) => f.id === 'undisclosed').companies.sort(), ['Google Ads', 'Google Analytics']);
+});
+
+test('without the page load in the log, unseen trackers are "unknown", not "blocked"', () => {
+  const scan = load('lounge');
+  scan.requests = scan.requests.filter((r) => r.type !== 'main_frame');
+  const report = analyze(scan, { now });
+  assert.ok(report.trackers.every((t) => t.status === 'unknown'));
+  assert.ok(ids(report).includes('unconfirmed'));
+  assert.ok(!ids(report).includes('blocked'));
+  assert.match(report.summary, /^Loads 5 trackers before any consent;/);
+});
+
+test('a 404 policy is still "no policy"', () => {
+  const scan = load('clean');
+  scan.policy = { url: 'https://quiet.example.org/privacy', status: 404, text: '' };
+  assert.ok(ids(analyze(scan, { now })).includes('no-policy'));
 });

@@ -86,6 +86,7 @@ function render(report, scan) {
         <ui-tooltip-content>${esc(CATEGORY_WHY[t.category] ?? t.category)}</ui-tooltip-content>
       </ui-tooltip>
       <span class="category">${esc(t.category)}</span>
+      ${t.status === 'blocked' ? '<span class="tag">blocked by your browser</span>' : t.status === 'unknown' ? '<span class="tag">not seen loading</span>' : ''}
       <span class="hosts">${t.hosts.map(esc).join(', ')}</span>
     </li>`).join('') : '<li>No known trackers.</li>';
 
