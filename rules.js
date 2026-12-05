@@ -1,10 +1,8 @@
 // The brain: scan object → { verdict, summary, findings }. Pure, no Chrome APIs.
 import { lookupHost, lookupCookie } from './trackers.js';
+import { registrableDomain } from './psl.js';
 
-// ponytail: last-two-labels rule, wrong for co.uk-style suffixes; PSL subset in #15.
-export function registrableDomain(host) {
-  return host.toLowerCase().split('.').slice(-2).join('.');
-}
+export { registrableDomain };
 
 const hostOf = (url) => { try { return new URL(url).hostname; } catch { return ''; } };
 

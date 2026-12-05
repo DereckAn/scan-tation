@@ -44,4 +44,15 @@ test('policyDate reads common formats', () => {
 
 test('registrableDomain', () => {
   assert.equal(registrableDomain('px.ads.linkedin.com'), 'linkedin.com');
+  assert.equal(registrableDomain('shop.example.co.uk'), 'example.co.uk');
+  assert.equal(registrableDomain('www.tienda.com.mx'), 'tienda.com.mx');
+  assert.equal(registrableDomain('alice.github.io'), 'alice.github.io');
+  assert.equal(registrableDomain('co.uk'), 'co.uk');
+});
+
+test('two sites on github.io are third parties to each other', () => {
+  const scan = load('clean');
+  scan.pageUrl = 'https://alice.github.io/';
+  scan.requests = [{ host: 'bob.github.io', type: 'script' }];
+  assert.ok(ids(analyze(scan, { now })).includes('third-parties'));
 });
