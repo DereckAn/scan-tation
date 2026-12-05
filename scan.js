@@ -6,8 +6,11 @@ import { registrableDomain } from './psl.js';
 export async function scanTab(tab) {
   const url = new URL(tab.url);
   const [requests, page] = await Promise.all([requestLog(tab.id), collectPage(tab.id)]);
+  const site = registrableDomain(url.hostname);
   const [cookies, policy, terms] = await Promise.all([
-    cookieNames([url.hostname, ...requests.map((r) => r.host)], `${url.protocol}//${registrableDomain(url.hostname)}`),
+    // getAll({domain}) matches that domain and its subdomains, never a parent: asking for ai.lounge.ai
+    // misses _ga/_fbp on .lounge.ai. The registrable domain covers the site and all its subdomains.
+    cookieNames([site, ...requests.map((r) => r.host)], `${url.protocol}//${site}`),
     fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']).then(renderedIfThin),
     fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
   ]);
