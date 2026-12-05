@@ -1,3 +1,5 @@
+import { registrableDomain } from './psl.js';
+
 // Builds the scan object (ARCHITECTURE.md › Data contract) for one tab.
 // Chrome APIs live here so rules.js never sees them.
 
@@ -5,7 +7,7 @@ export async function scanTab(tab) {
   const url = new URL(tab.url);
   const [requests, page] = await Promise.all([requestLog(tab.id), collectPage(tab.id)]);
   const [cookies, policy, terms] = await Promise.all([
-    cookieNames([url.hostname, ...requests.map((r) => r.host)]),
+    cookieNames([url.hostname, ...requests.map((r) => r.host)], `${url.protocol}//${registrableDomain(url.hostname)}`),
     fetchDoc(page.policyLinks, 'privacy', url.origin, ['/privacy', '/privacy-policy']),
     fetchDoc(page.policyLinks, 'terms', url.origin, ['/terms', '/terms-of-service']),
   ]);
@@ -32,9 +34,14 @@ async function collectPage(tabId) {
 }
 
 // Names and domains only; cookie values never enter the scan.
-async function cookieNames(hosts) {
+// Third-party cookies set under CHIPS live in a partition keyed by the top-level site.
+async function cookieNames(hosts, topLevelSite) {
   const seen = new Map();
-  const lists = await Promise.all([...new Set(hosts)].map((domain) => chrome.cookies.getAll({ domain })));
+  const get = (details) => Promise.resolve().then(() => chrome.cookies.getAll(details)).catch(() => []); // partitionKey needs Chrome 119+
+  const lists = await Promise.all([...new Set(hosts)].flatMap((domain) => [
+    get({ domain }),
+    get({ domain, partitionKey: { topLevelSite } }),
+  ]));
   for (const c of lists.flat()) seen.set(`${c.name}@${c.domain}`, { name: c.name, domain: c.domain });
   return [...seen.values()];
 }
