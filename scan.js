@@ -46,33 +46,69 @@ async function cookieNames(hosts, topLevelSite) {
   return [...seen.values()];
 }
 
-// First linked doc of that kind, else the usual paths. First one with text wins.
+const DOC_LINK = {
+  privacy: /privacy (policy|notice|statement)|datenschutzerkl|aviso de privacidad|política de privacidad/i,
+  terms: /terms (of (use|service))|terms and conditions|términos/i,
+};
+const THIN = 500;
+// Inside <main> a <header> often holds the title and "Last updated" date, so keep it there.
+const CHROME_ALL = 'nav, header, footer, aside, [role=navigation], [role=banner], [role=contentinfo]';
+const CHROME_IN_MAIN = 'nav, aside, [role=navigation]';
+
+// Linked docs of that kind first, shortest path first (CNN's footer also links a podcast
+// called "Terms of Service"), then the usual paths. A thin page that links to the real
+// policy (a "privacy center" landing page) is followed once.
 async function fetchDoc(links, kind, origin, fallbacks) {
-  const urls = [...links.filter((l) => l.kind === kind).map((l) => l.href), ...fallbacks.map((p) => origin + p)];
-  let last = { url: null, status: null, text: '' };
-  for (const url of [...new Set(urls)].slice(0, 4)) {
+  const pathLen = (u) => { try { return new URL(u).pathname.length; } catch { return Infinity; } };
+  const linked = links.filter((l) => l.kind === kind).map((l) => l.href).sort((a, b) => pathLen(a) - pathLen(b));
+  const queue = [...new Set([...linked, ...fallbacks.map((p) => origin + p)])].slice(0, 4).map((url) => ({ url }));
+  const tried = new Set();
+  let best = { url: null, status: null, text: '' };
+  while (queue.length && tried.size < 6) {
+    const { url, followed } = queue.shift();
+    if (tried.has(url)) continue;
+    tried.add(url);
     try {
       const res = await fetch(url, { credentials: 'omit', redirect: 'follow' });
-      const text = res.ok ? htmlToText(await res.text()) : '';
-      last = { url: res.url || url, status: res.status, text, source: 'fetched' };
-      if (text) return last;
+      if (!res.ok) {
+        if (!best.status) best = { url: res.url || url, status: res.status, text: '' };
+        continue;
+      }
+      const { text, next } = readDoc(await res.text(), res.url || url, DOC_LINK[kind]);
+      const doc = { url: res.url || url, status: res.status, text, source: 'fetched' };
+      // A page we were sent to by a "Privacy Policy" link is the policy, even if it renders client-side.
+      if (text.length >= THIN || followed) return doc;
+      if (!best.text || text.length > best.text.length) best = doc;
+      if (next && !tried.has(next)) queue.unshift({ url: next, followed: true });
     } catch {
-      last = { url, status: null, text: '' };
+      if (!best.url) best = { url, status: null, text: '' };
     }
   }
-  return last;
+  return best;
 }
 
-// Script and style text is not policy text (lounge.ai returned tracker JS without this).
-export function htmlToText(html) {
+// Policy text = the page's main content. Site menus and footers name companies too
+// ("Sign in with Google", social links) and would count as disclosure.
+// Script and style text is not policy text either (lounge.ai returned tracker JS without this).
+export function readDoc(html, baseUrl, linkRe) {
   const doc = new DOMParser().parseFromString(html, 'text/html');
+  let next = null;
+  for (const a of doc.querySelectorAll('a[href]')) {
+    if (!linkRe?.test(a.textContent)) continue;
+    try {
+      const href = new URL(a.getAttribute('href'), baseUrl).href.replace(/#.*$/, '');
+      if (href.startsWith('http') && href !== baseUrl.replace(/#.*$/, '')) { next = href; break; }
+    } catch { /* bad href */ }
+  }
   doc.querySelectorAll('script, style, noscript, template, svg').forEach((el) => el.remove());
-  return (doc.body?.textContent ?? '').replace(/\s+/g, ' ').trim();
+  const root = doc.querySelector('main, [role=main], article') ?? doc.body;
+  root?.querySelectorAll(root === doc.body ? CHROME_ALL : CHROME_IN_MAIN).forEach((el) => el.remove());
+  root?.querySelectorAll('*').forEach((el) => el.append(' ')); // "Policy</h1><p>How" must not read "PolicyHow"
+  return { text: (root?.textContent ?? '').replace(/\s+/g, ' ').trim(), next };
 }
 
 // Client-rendered policies (React shells etc.) fetch as almost no text.
-// Open the page in a background tab, let it render, read innerText, close it.
-const THIN = 500;
+// Open the page in a background tab, let it render, read the main content, close it.
 async function renderedIfThin(doc) {
   if (doc.text.length >= THIN || !doc.status || doc.status >= 400) return doc;
   let tabId;
@@ -81,10 +117,18 @@ async function renderedIfThin(doc) {
     await new Promise((resolve) => {
       const timer = setTimeout(done, 10_000);
       function done() { clearTimeout(timer); chrome.tabs.onUpdated.removeListener(onUpdated); resolve(); }
-      function onUpdated(id, info) { if (id === tabId && info.status === 'complete') setTimeout(done, 1000); }
+      function onUpdated(id, info) { if (id === tabId && info.status === 'complete') setTimeout(done, 1500); }
       chrome.tabs.onUpdated.addListener(onUpdated);
     });
-    const [res] = await chrome.scripting.executeScript({ target: { tabId }, func: () => document.body?.innerText ?? '' });
+    const [res] = await chrome.scripting.executeScript({
+      target: { tabId },
+      // Runs in the throwaway tab, so removing its menus is harmless.
+      func: () => {
+        const root = document.querySelector('main, [role=main], article') ?? document.body;
+        root?.querySelectorAll(root === document.body ? 'nav, header, footer, aside, [role=navigation], [role=banner], [role=contentinfo]' : 'nav, aside, [role=navigation]').forEach((el) => el.remove());
+        return root?.innerText ?? '';
+      },
+    });
     const text = (res?.result ?? '').replace(/\s+/g, ' ').trim();
     return text.length > doc.text.length ? { ...doc, text, source: 'rendered' } : doc;
   } catch {
