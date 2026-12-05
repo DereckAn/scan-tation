@@ -1,0 +1,1256 @@
+{
+  "pageUrl": "https://edition.cnn.com/",
+  "protocol": "https:",
+  "requests": [
+    {
+      "host": "31ad81794b0581ca4ef9a7ceb072ce3f.safeframe.googlesyndication.com",
+      "type": "other"
+    },
+    {
+      "host": "5e529.v.fwmrm.net",
+      "type": "other"
+    },
+    {
+      "host": "8512b548-2306-4976-a576-a880f2c35e4e.edge.permutive.app",
+      "type": "other"
+    },
+    {
+      "host": "a.amxrtb.com",
+      "type": "other"
+    },
+    {
+      "host": "a.teads.tv",
+      "type": "other"
+    },
+    {
+      "host": "a125375509.cdn.optimizely.com",
+      "type": "other"
+    },
+    {
+      "host": "aa.agkn.com",
+      "type": "other"
+    },
+    {
+      "host": "aax-eu.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "ab.dns-finder.com",
+      "type": "other"
+    },
+    {
+      "host": "accounts.google.com",
+      "type": "other"
+    },
+    {
+      "host": "acdn.adnxs.com",
+      "type": "other"
+    },
+    {
+      "host": "ad-delivery.net",
+      "type": "other"
+    },
+    {
+      "host": "ad.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "ads.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "ads.yieldmo.com",
+      "type": "other"
+    },
+    {
+      "host": "agen-assets.ftstatic.com",
+      "type": "other"
+    },
+    {
+      "host": "ajs-assets.ftstatic.com",
+      "type": "other"
+    },
+    {
+      "host": "akm.latam-free.prd.media.max.com",
+      "type": "other"
+    },
+    {
+      "host": "akm.live.cnn.latam.prd.media.max.com",
+      "type": "other"
+    },
+    {
+      "host": "analytics.id5-tech.io",
+      "type": "other"
+    },
+    {
+      "host": "ap.lijit.com",
+      "type": "other"
+    },
+    {
+      "host": "ap1rtb-user-sync.oneadtag.com",
+      "type": "other"
+    },
+    {
+      "host": "api.bounceexchange.com",
+      "type": "other"
+    },
+    {
+      "host": "api.btloader.com",
+      "type": "other"
+    },
+    {
+      "host": "api.permutive.app",
+      "type": "other"
+    },
+    {
+      "host": "api.rlcdn.com",
+      "type": "other"
+    },
+    {
+      "host": "as-sec.casalemedia.com",
+      "type": "other"
+    },
+    {
+      "host": "assets.bounceexchange.com",
+      "type": "other"
+    },
+    {
+      "host": "atlas.ngtv.io",
+      "type": "other"
+    },
+    {
+      "host": "bcp.crwdcntrl.net",
+      "type": "other"
+    },
+    {
+      "host": "beacon.lynx.cognitivlabs.com",
+      "type": "other"
+    },
+    {
+      "host": "beacons-wbd.mediamelon.com",
+      "type": "other"
+    },
+    {
+      "host": "bidder.criteo.com",
+      "type": "other"
+    },
+    {
+      "host": "btloader.com",
+      "type": "other"
+    },
+    {
+      "host": "busy.any-latam.prd.api.bolt.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "buy.tinypass.com",
+      "type": "other"
+    },
+    {
+      "host": "c.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "c1.adform.net",
+      "type": "other"
+    },
+    {
+      "host": "c2.piano.io",
+      "type": "other"
+    },
+    {
+      "host": "cadmus.script.ac",
+      "type": "other"
+    },
+    {
+      "host": "capi.connatix.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn-media.brightline.tv",
+      "type": "other"
+    },
+    {
+      "host": "cdn.api.btloader.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.btloader.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.cxense.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.flashtalking.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.id5-sync.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.indexww.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.ml314.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn.permutive.app",
+      "type": "other"
+    },
+    {
+      "host": "cdn.tinypass.com",
+      "type": "other"
+    },
+    {
+      "host": "cdn3.optimizely.com",
+      "type": "other"
+    },
+    {
+      "host": "ce.lijit.com",
+      "type": "other"
+    },
+    {
+      "host": "census-web.scorecardresearch.com",
+      "type": "other"
+    },
+    {
+      "host": "check.analytics.rlcdn.com",
+      "type": "other"
+    },
+    {
+      "host": "cm.adgrx.com",
+      "type": "other"
+    },
+    {
+      "host": "cm.g.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "collector.cdp.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "comcluster.cxense.com",
+      "type": "other"
+    },
+    {
+      "host": "config.aps.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "cookies-data.onetrust.io",
+      "type": "other"
+    },
+    {
+      "host": "core.iprom.net",
+      "type": "other"
+    },
+    {
+      "host": "cpm.vistarsagency.com",
+      "type": "other"
+    },
+    {
+      "host": "creativecdn.com",
+      "type": "other"
+    },
+    {
+      "host": "cs-server-s2s.yellowblue.io",
+      "type": "other"
+    },
+    {
+      "host": "cs-tam.minutemedia-prebid.com",
+      "type": "other"
+    },
+    {
+      "host": "cs-tam.yellowblue.io",
+      "type": "other"
+    },
+    {
+      "host": "cs.iqzone.com",
+      "type": "other"
+    },
+    {
+      "host": "cs.krushmedia.com",
+      "type": "other"
+    },
+    {
+      "host": "cs.lkqd.net",
+      "type": "other"
+    },
+    {
+      "host": "cs.minutemedia-prebid.com",
+      "type": "other"
+    },
+    {
+      "host": "cs.startappnetwork.com",
+      "type": "other"
+    },
+    {
+      "host": "cs.yellowblue.io",
+      "type": "other"
+    },
+    {
+      "host": "d5p.de17a.com",
+      "type": "other"
+    },
+    {
+      "host": "d9.flashtalking.com",
+      "type": "other"
+    },
+    {
+      "host": "data.ad-score.com",
+      "type": "other"
+    },
+    {
+      "host": "data.cdnbasket.net",
+      "type": "other"
+    },
+    {
+      "host": "dcs.ssp.cadent.com",
+      "type": "other"
+    },
+    {
+      "host": "de.tynt.com",
+      "type": "other"
+    },
+    {
+      "host": "default.any-any.prd.api.bolt.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "direct.adsrvr.org",
+      "type": "other"
+    },
+    {
+      "host": "dpm.demdex.net",
+      "type": "other"
+    },
+    {
+      "host": "dsp-cookie.adfarm1.adition.com",
+      "type": "other"
+    },
+    {
+      "host": "dsum-sec.casalemedia.com",
+      "type": "other"
+    },
+    {
+      "host": "dsum.casalemedia.com",
+      "type": "other"
+    },
+    {
+      "host": "dt.adsafeprotected.com",
+      "type": "other"
+    },
+    {
+      "host": "e.cdnwidget.com",
+      "type": "other"
+    },
+    {
+      "host": "e1.ssp.cadent.com",
+      "type": "other"
+    },
+    {
+      "host": "eb2.3lift.com",
+      "type": "other"
+    },
+    {
+      "host": "edition.cnn.com",
+      "type": "main_frame"
+    },
+    {
+      "host": "elb.the-ozone-project.com",
+      "type": "other"
+    },
+    {
+      "host": "ep1.adtrafficquality.google",
+      "type": "other"
+    },
+    {
+      "host": "ep2.adtrafficquality.google",
+      "type": "other"
+    },
+    {
+      "host": "et-c-ash.33across.com",
+      "type": "other"
+    },
+    {
+      "host": "eu1rtb-user-sync.oneadtag.com",
+      "type": "other"
+    },
+    {
+      "host": "eus.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "events.bouncex.net",
+      "type": "other"
+    },
+    {
+      "host": "events.brightline.tv",
+      "type": "other"
+    },
+    {
+      "host": "example.com",
+      "type": "other"
+    },
+    {
+      "host": "experience.piano.io",
+      "type": "other"
+    },
+    {
+      "host": "fastlane.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "fave.api.cnn.io",
+      "type": "other"
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "type": "other"
+    },
+    {
+      "host": "g2.gumgum.com",
+      "type": "other"
+    },
+    {
+      "host": "gmss.use2.prd.api.discomax.com",
+      "type": "other"
+    },
+    {
+      "host": "go.mediagotechnology.com",
+      "type": "other"
+    },
+    {
+      "host": "google-bidout-d.openx.net",
+      "type": "other"
+    },
+    {
+      "host": "googleads.g.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "grid-bidder.criteo.com",
+      "type": "other"
+    },
+    {
+      "host": "gum.criteo.com",
+      "type": "other"
+    },
+    {
+      "host": "hbopenbid.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "he.lijit.com",
+      "type": "other"
+    },
+    {
+      "host": "htlb.casalemedia.com",
+      "type": "other"
+    },
+    {
+      "host": "i.clean.gg",
+      "type": "other"
+    },
+    {
+      "host": "i6.liadm.com",
+      "type": "other"
+    },
+    {
+      "host": "ib.adnxs.com",
+      "type": "other"
+    },
+    {
+      "host": "id.a-mx.com",
+      "type": "other"
+    },
+    {
+      "host": "id.cxense.com",
+      "type": "other"
+    },
+    {
+      "host": "id.rtb.mx",
+      "type": "other"
+    },
+    {
+      "host": "id5-sync.com",
+      "type": "other"
+    },
+    {
+      "host": "ids.cdnwidget.com",
+      "type": "other"
+    },
+    {
+      "host": "idsync.rlcdn.com",
+      "type": "other"
+    },
+    {
+      "host": "image2.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "image4.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "image6.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "imasdk.googleapis.com",
+      "type": "other"
+    },
+    {
+      "host": "invstatic101.creativecdn.com",
+      "type": "other"
+    },
+    {
+      "host": "ipac.ctnsnet.com",
+      "type": "other"
+    },
+    {
+      "host": "js-sec.indexww.com",
+      "type": "other"
+    },
+    {
+      "host": "js.ad-score.com",
+      "type": "other"
+    },
+    {
+      "host": "js.stripe.com",
+      "type": "other"
+    },
+    {
+      "host": "jsconfig.adsafeprotected.com",
+      "type": "other"
+    },
+    {
+      "host": "lb.eu-1-id5-sync.com",
+      "type": "other"
+    },
+    {
+      "host": "lbs.eu-1-id5-sync.com",
+      "type": "other"
+    },
+    {
+      "host": "lightning.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "lightning.warnermediacdn.com",
+      "type": "other"
+    },
+    {
+      "host": "live.rezync.com",
+      "type": "other"
+    },
+    {
+      "host": "logx.optimizely.com",
+      "type": "other"
+    },
+    {
+      "host": "m.stripe.com",
+      "type": "other"
+    },
+    {
+      "host": "m.stripe.network",
+      "type": "other"
+    },
+    {
+      "host": "mab.chartbeat.com",
+      "type": "other"
+    },
+    {
+      "host": "match.adsrvr.org",
+      "type": "other"
+    },
+    {
+      "host": "match.sharethrough.com",
+      "type": "other"
+    },
+    {
+      "host": "media.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "mfx.mobilefuse.com",
+      "type": "other"
+    },
+    {
+      "host": "micro.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "ml314.com",
+      "type": "other"
+    },
+    {
+      "host": "mug.criteo.com",
+      "type": "other"
+    },
+    {
+      "host": "nova.api.cnn.io",
+      "type": "other"
+    },
+    {
+      "host": "np1-cs.amx1.net",
+      "type": "other"
+    },
+    {
+      "host": "oa.openxcdn.net",
+      "type": "other"
+    },
+    {
+      "host": "odr.mookie1.com",
+      "type": "other"
+    },
+    {
+      "host": "onetag-sys.com",
+      "type": "other"
+    },
+    {
+      "host": "page.cdnbasket.net",
+      "type": "other"
+    },
+    {
+      "host": "pagead2.googlesyndication.com",
+      "type": "other"
+    },
+    {
+      "host": "pbs.yahoo.com",
+      "type": "other"
+    },
+    {
+      "host": "pcs.ssp.cadent.com",
+      "type": "other"
+    },
+    {
+      "host": "pd.cdnwidget.com",
+      "type": "other"
+    },
+    {
+      "host": "ping.chartbeat.net",
+      "type": "other"
+    },
+    {
+      "host": "pippio.com",
+      "type": "other"
+    },
+    {
+      "host": "pixel.adsafeprotected.com",
+      "type": "other"
+    },
+    {
+      "host": "pixel.quantserve.com",
+      "type": "other"
+    },
+    {
+      "host": "pixel.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "pixel.tapad.com",
+      "type": "other"
+    },
+    {
+      "host": "pmp.mxptint.net",
+      "type": "other"
+    },
+    {
+      "host": "prebid-a.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "prebid-server.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "prebid.a-mo.net",
+      "type": "other"
+    },
+    {
+      "host": "pubads.g.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "px.ads.linkedin.com",
+      "type": "other"
+    },
+    {
+      "host": "pxl.iqm.com",
+      "type": "other"
+    },
+    {
+      "host": "receive.wmcdp.io",
+      "type": "other"
+    },
+    {
+      "host": "register.mediamelon.com",
+      "type": "other"
+    },
+    {
+      "host": "registry.api.cnn.io",
+      "type": "other"
+    },
+    {
+      "host": "rtb.gumgum.com",
+      "type": "other"
+    },
+    {
+      "host": "rtb.mfadsrvr.com",
+      "type": "other"
+    },
+    {
+      "host": "rtb.openx.net",
+      "type": "other"
+    },
+    {
+      "host": "rules.quantcount.com",
+      "type": "other"
+    },
+    {
+      "host": "s.ad.smaato.net",
+      "type": "other"
+    },
+    {
+      "host": "s.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "s.seedtag.com",
+      "type": "other"
+    },
+    {
+      "host": "s3-us-west-2.amazonaws.com",
+      "type": "other"
+    },
+    {
+      "host": "sb.scorecardresearch.com",
+      "type": "other"
+    },
+    {
+      "host": "secure-us.imrworldwide.com",
+      "type": "other"
+    },
+    {
+      "host": "secure.adnxs.com",
+      "type": "other"
+    },
+    {
+      "host": "secure.cdn.fastclick.net",
+      "type": "other"
+    },
+    {
+      "host": "secure.flashtalking.com",
+      "type": "other"
+    },
+    {
+      "host": "secure.quantserve.com",
+      "type": "other"
+    },
+    {
+      "host": "securepubads.g.doubleclick.net",
+      "type": "other"
+    },
+    {
+      "host": "segment-data.zqtk.net",
+      "type": "other"
+    },
+    {
+      "host": "servedby.flashtalking.com",
+      "type": "other"
+    },
+    {
+      "host": "simage2.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "simage4.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "ssp-sync.criteo.com",
+      "type": "other"
+    },
+    {
+      "host": "ssp.wknd.ai",
+      "type": "other"
+    },
+    {
+      "host": "ssum-sec.casalemedia.com",
+      "type": "other"
+    },
+    {
+      "host": "static.adsafeprotected.com",
+      "type": "other"
+    },
+    {
+      "host": "static.chartbeat.com",
+      "type": "other"
+    },
+    {
+      "host": "static.cloudflareinsights.com",
+      "type": "other"
+    },
+    {
+      "host": "static.criteo.net",
+      "type": "other"
+    },
+    {
+      "host": "sync-amz.ads.yieldmo.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.a-mo.net",
+      "type": "other"
+    },
+    {
+      "host": "sync.bfmio.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.connectad.io",
+      "type": "other"
+    },
+    {
+      "host": "sync.crwdcntrl.net",
+      "type": "other"
+    },
+    {
+      "host": "sync.kueezrtb.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.mathtag.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.p7cloud.net",
+      "type": "other"
+    },
+    {
+      "host": "sync.plusoneads.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.richaudience.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.search.spotxchange.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.serverbid.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.taboola.com",
+      "type": "other"
+    },
+    {
+      "host": "sync.targeting.unrulymedia.com",
+      "type": "other"
+    },
+    {
+      "host": "t.adx.opera.com",
+      "type": "other"
+    },
+    {
+      "host": "t.rtbscale.com",
+      "type": "other"
+    },
+    {
+      "host": "t.wayfair.com",
+      "type": "other"
+    },
+    {
+      "host": "tag.wknd.ai",
+      "type": "other"
+    },
+    {
+      "host": "tags.crwdcntrl.net",
+      "type": "other"
+    },
+    {
+      "host": "token.rubiconproject.com",
+      "type": "other"
+    },
+    {
+      "host": "tpc.googlesyndication.com",
+      "type": "other"
+    },
+    {
+      "host": "trace.mediago.io",
+      "type": "other"
+    },
+    {
+      "host": "trc.taboola.com",
+      "type": "other"
+    },
+    {
+      "host": "u.openx.net",
+      "type": "other"
+    },
+    {
+      "host": "us-u.openx.net",
+      "type": "other"
+    },
+    {
+      "host": "us1rtb-user-sync.oneadtag.com",
+      "type": "other"
+    },
+    {
+      "host": "user-sync.fwmrm.net",
+      "type": "other"
+    },
+    {
+      "host": "usersync.gumgum.com",
+      "type": "other"
+    },
+    {
+      "host": "usw1-sync.a-mo.net",
+      "type": "other"
+    },
+    {
+      "host": "ut.pubmatic.com",
+      "type": "other"
+    },
+    {
+      "host": "vi.ml314.com",
+      "type": "other"
+    },
+    {
+      "host": "video.adsafeprotected.com",
+      "type": "other"
+    },
+    {
+      "host": "view.cdnbasket.net",
+      "type": "other"
+    },
+    {
+      "host": "web-banner.ads.aps.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "web.ads.aps.amazon-adsystem.com",
+      "type": "other"
+    },
+    {
+      "host": "wmff.warnermediacdn.com",
+      "type": "other"
+    },
+    {
+      "host": "www.google.com",
+      "type": "other"
+    },
+    {
+      "host": "www.googletagservices.com",
+      "type": "other"
+    },
+    {
+      "host": "www.i.cdn.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "www.storygize.net",
+      "type": "other"
+    },
+    {
+      "host": "www.temu.com",
+      "type": "other"
+    },
+    {
+      "host": "www.ugdturner.com",
+      "type": "other"
+    },
+    {
+      "host": "z.cdp-dev.cnn.com",
+      "type": "other"
+    },
+    {
+      "host": "zion-telemetry.api.cnn.io",
+      "type": "other"
+    },
+    {
+      "host": "zion.api.cnn.io",
+      "type": "other"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "wbdFch",
+      "domain": ".edition.cnn.com"
+    },
+    {
+      "name": "_lr_env_src_ats",
+      "domain": "edition.cnn.com"
+    },
+    {
+      "name": "_OT_sm",
+      "domain": "edition.cnn.com"
+    },
+    {
+      "name": "bounceClientVisit7291v",
+      "domain": ".edition.cnn.com"
+    },
+    {
+      "name": "__stripe_mid",
+      "domain": ".edition.cnn.com"
+    },
+    {
+      "name": "pubsyncexp",
+      "domain": ".ads.pubmatic.com"
+    },
+    {
+      "name": "AZRTB_USER_ID",
+      "domain": "us1rtb-user-sync.oneadtag.com"
+    },
+    {
+      "name": "dpm",
+      "domain": ".dpm.demdex.net"
+    },
+    {
+      "name": "_li_ss",
+      "domain": "i6.liadm.com"
+    },
+    {
+      "name": "id5",
+      "domain": ".id5-sync.com"
+    },
+    {
+      "name": "u",
+      "domain": ".ml314.com"
+    },
+    {
+      "name": "OTP",
+      "domain": ".onetag-sys.com"
+    },
+    {
+      "name": "uids",
+      "domain": ".pbs.yahoo.com"
+    },
+    {
+      "name": "did",
+      "domain": ".pippio.com"
+    },
+    {
+      "name": "uids",
+      "domain": ".prebid-server.rubiconproject.com"
+    },
+    {
+      "name": "sd_amuid2",
+      "domain": ".prebid.a-mo.net"
+    },
+    {
+      "name": "liveramp",
+      "domain": ".pxl.iqm.com"
+    },
+    {
+      "name": "rubiconUID",
+      "domain": ".ssp.wknd.ai"
+    },
+    {
+      "name": "dsp_64",
+      "domain": ".user-sync.fwmrm.net"
+    }
+  ],
+  "page": {
+    "forms": [
+      "https://edition.cnn.com/",
+      "https://www.cnn.com/search",
+      "https://www.cnn.com/search"
+    ],
+    "hasConsentBanner": true,
+    "iframes": [
+      {
+        "src": "https://a125375509.cdn.optimizely.com/client_storage/a125375509.html",
+        "hidden": true
+      },
+      {
+        "src": "https://gum.criteo.com/syncframe?origin=publishertagids&topUrl=edition.cnn.com",
+        "hidden": true
+      },
+      {
+        "src": "https://assets.bounceexchange.com/assets/bounce/local_storage_frame17.min.html#7291",
+        "hidden": true
+      },
+      {
+        "src": "https://google-bidout-d.openx.net/w/1.0/pd?plm=5",
+        "hidden": true
+      },
+      {
+        "src": "https://lightning.warnermediacdn.com/cdp/psmtk/getcdpid.html",
+        "hidden": true
+      },
+      {
+        "src": "https://ssbsync.smartadserver.com/api/sync?callerId=280",
+        "hidden": true
+      },
+      {
+        "src": "https://js-sec.indexww.com/um/ixmatch.html",
+        "hidden": true
+      },
+      {
+        "src": "https://eus.rubiconproject.com/usync.html?p=20986&endpoint=us-east",
+        "hidden": true
+      },
+      {
+        "src": "https://ads.pubmatic.com/AdServer/js/user_sync.html?p=156512",
+        "hidden": true
+      },
+      {
+        "src": "https://tpc.googlesyndication.com/sodar/LVEN46HQ.html",
+        "hidden": true
+      },
+      {
+        "src": "https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html",
+        "hidden": true
+      },
+      {
+        "src": "https://cm.g.doubleclick.net/partnerpixels?us_privacy=1---",
+        "hidden": true
+      },
+      {
+        "src": "https://ssc-cms.33across.com/ps/?m=xch&rt=html",
+        "hidden": true
+      },
+      {
+        "src": "https://ssp-sync.criteo.com/user-sync/iframe",
+        "hidden": true
+      },
+      {
+        "src": "https://eb2.3lift.com/sync",
+        "hidden": true
+      },
+      {
+        "src": "https://csync.loopme.me/?pubid=21043",
+        "hidden": true
+      },
+      {
+        "src": "https://t.adx.opera.com/pub/sync?pubid=pub11168669810496",
+        "hidden": true
+      },
+      {
+        "src": "https://p.rfihub.com/cm?pub=42796&in=1",
+        "hidden": true
+      },
+      {
+        "src": "https://match.adsrvr.org/track/cmf/generic?ttd_pid=gumgum",
+        "hidden": true
+      },
+      {
+        "src": "https://sync-tm.everesttech.net/upi/pid/URnmbSKM",
+        "hidden": true
+      },
+      {
+        "src": "https://creativecdn.com/cm-notify?pi=gumgum",
+        "hidden": true
+      },
+      {
+        "src": "https://prebid.a-mo.net/isyn",
+        "hidden": true
+      },
+      {
+        "src": "https://s.amazon-adsystem.com/iu3?cm3ppd=1&d=dtb-pub",
+        "hidden": true
+      },
+      {
+        "src": "https://elb.the-ozone-project.com/static/load-cookie.html",
+        "hidden": true
+      },
+      {
+        "src": "https://acdn.adnxs.com/dmp/async_usersync.html",
+        "hidden": true
+      },
+      {
+        "src": "https://c1.adform.net/serving/cookie/match?party=1301",
+        "hidden": true
+      },
+      {
+        "src": "https://pixel-sync.sitescout.com/dmp/pixelSync?nid=143",
+        "hidden": true
+      }
+    ],
+    "policyLinks": [
+      {
+        "href": "https://edition.cnn.com/audio/podcasts/terms-of-service-with-clare-duffy",
+        "kind": "terms"
+      },
+      {
+        "href": "https://edition.cnn.com/terms",
+        "kind": "terms"
+      },
+      {
+        "href": "https://edition.cnn.com/privacy",
+        "kind": "privacy"
+      },
+      {
+        "href": "https://edition.cnn.com/#",
+        "kind": "cookie"
+      },
+      {
+        "href": "https://www.cnn.com/privacy",
+        "kind": "privacy"
+      }
+    ],
+    "scripts": [
+      "https://cdn.cxense.com/cx.cce.js",
+      "https://cdn.tinypass.com/api/tinypass.min.js",
+      "https://lightning.cnn.com/cdp/psm/i/web/release/4.8.0/psm.legacy.min.umd.js",
+      "https://www.i.cdn.cnn.com/zion/zion-mb.min.js",
+      "https://z.cdp-dev.cnn.com/zfm/zfh-3.js",
+      "https://lightning.cnn.com/analytics/comscore/comscore-JS-7.13.1.min.js",
+      "https://lightning.cnn.com/cdp/psm/brands/cnn/web/release/psm.min.js",
+      "https://btloader.com/tag?o=5762268746743808&upapi=true",
+      "https://cadmus.script.ac/d2uap9jskdzp2/script.js",
+      "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "https://www.ugdturner.com/xd.sjs",
+      "https://static.adsafeprotected.com/publisher/925660/ebfdc39c-b42a-11f0-aa09-0e6958f30139.min.js",
+      "https://8512b548-2306-4976-a576-a880f2c35e4e.edge.permutive.app/6adbc4e9-beda-4b9e-9117-43ec3a80e1d0-web.js",
+      "https://segment-data.zqtk.net/turner-47fcf6",
+      "https://micro.rubiconproject.com/prebid/dynamic/11016.js",
+      "https://secure.quantserve.com/quant.js",
+      "https://sb.scorecardresearch.com/cs/6035748/beacon.js",
+      "https://vi.ml314.com/get?eid=64240",
+      "https://cdn.ml314.com/taglw.js",
+      "https://lightning.cnn.com/launch/7be62238e4c3/97fa00444124/launch-2878c87af5e3.min.js",
+      "https://cdn.optimizely.com/public/125375509/s/landingprod.js",
+      "https://static.chartbeat.com/js/chartbeat_mab.js",
+      "https://tag.wknd.ai/7291/i.js",
+      "https://live.rezync.com/sync?zmpID=cnn",
+      "https://static.chartbeat.com/js/chartbeat_video.js",
+      "https://experience.piano.io/xbuilder/experience/load?aid=RCoM2QBLpu",
+      "https://js.stripe.com/dahlia/stripe.js",
+      "https://ads.stickyadstv.com/user-matching?id=185",
+      "https://ads.stickyadstv.com/auto-user-sync",
+      "https://edition.cnn.com/wbdotp/scripttemplates/otSDKStub.js",
+      "https://accounts.google.com/gsi/client",
+      "https://edition.cnn.com/wbdotp/scripttemplates/202610.1.0/otBannerSdk.js",
+      "https://registry.api.cnn.io/bundles/fave/4.74.0/app",
+      "https://cdn.id5-sync.com/api/1.0/id5PrebidModule.js",
+      "https://oa.openxcdn.net/esp.js",
+      "https://static.criteo.net/js/ld/publishertag.js",
+      "https://assets.bounceexchange.com/assets/smart-tag/versioned/main-v2_498d2b99b77e531d6230c68c150ea425.br.js",
+      "https://js.ad-score.com/score.omid.min.js?pid=1000925"
+    ]
+  },
+  "policy": {
+    "url": "https://www.wbdprivacy.com/policycenter/b2c/en-us/",
+    "status": 200,
+    "source": "rendered",
+    "text": "Warner Bros. Discovery Privacy Policy Last updated: 22 September 2026 [Excerpt of the rendered policy: the sentences that name companies or rights. Full text ~24,000 chars.] WBD Advertising and Marketing Partners. We work with advertising and marketing partners, such as advertisers, app developers, publishers, and data providers that enable us to purchase or deliver ads as well as personalize, target, and measure the performance of those ads or campaigns. Advertising and Marketing Companies. WBD may disclose Information with advertisers, ad agencies, ad networks and platforms and other companies to provide advertising to you based on your interests. For example, WBD uses Google Analytics and other third-party services to improve the performance of the Services and for other analytics purposes. To opt out of Google Analytics, visit https://tools.google.com/dlpage/gaoptout. On some Services, WBD also uses Nielsen to allow users to contribute to market research. Right to erasure/deletion: the right, in certain circumstances, to ask for your Information to be deleted. Right to portability: the right in some cases to receive your Information in a digital format."
+  },
+  "terms": {
+    "url": "https://edition.cnn.com/terms",
+    "status": 200,
+    "source": "fetched",
+    "text": "Terms of Use (trimmed). Last updated on October 19, 2026."
+  }
+}

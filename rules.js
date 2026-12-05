@@ -32,8 +32,11 @@ function context(scan) {
   // load itself; otherwise the log may just have started late.
   const requested = new Set(scan.requests.map((r) => r.host));
   const logComplete = scan.requests.some((r) => r.type === 'main_frame');
+  // Only a <script> tag is evidence: ad-sync iframes are often still loading when the scan runs.
+  const scriptHosts = new Set(scan.page.scripts.map(hostOf));
   for (const t of trackers.values()) {
-    t.status = t.hosts.some((h) => requested.has(h)) ? 'loaded' : logComplete ? 'blocked' : 'unknown';
+    t.status = t.hosts.some((h) => requested.has(h)) ? 'loaded'
+      : logComplete && t.hosts.some((h) => scriptHosts.has(h)) ? 'blocked' : 'unknown';
   }
 
   const trackingCookies = scan.cookies
@@ -93,7 +96,7 @@ const RULES = [
       level: 'info', id: 'blocked', title: `Your browser blocked ${plural(blocked.length, 'tracker')}`,
       detail: `${list(blocked.map((t) => t.company))} are on the page but never loaded, so a blocker (Brave Shields, uBlock...) stopped them. Visitors without one get tracked.`,
     });
-    if (unknown.length) out.push({
+    if (unknown.length && !scan.requests.some((r) => r.type === 'main_frame')) out.push({
       level: 'info', id: 'unconfirmed', title: `${plural(unknown.length, 'tracker')} not seen loading`,
       detail: `${list(unknown.map((t) => t.company))} are on the page, but the request log started after it loaded. Use Reload & rescan to see which ones load.`,
     });
@@ -172,9 +175,9 @@ const RULES = [
     const t = ctx.policyText;
     const flags = [
       [/do not sell|don't sell|never sell|will not sell/, 'says it does not sell your data'],
-      [/delete your (account|data|personal data|information)|account deletion|deleting your account/, 'explains how to delete your data'],
+      [/delete your (account|data|personal data|information)|account deletion|deleting your account|right to (erasure|deletion)/, 'explains how to delete your data'],
       [/\bgdpr\b|general data protection regulation/, 'covers GDPR rights'],
-      [/data portability|data export|export (your|a copy of your) data|download (a copy of )?your data|copy of your (personal )?data/, 'lets you export your data'],
+      [/data portability|right to (data )?portability|data export|export (your|a copy of your) data|download (a copy of )?your data|copy of your (personal )?data/, 'lets you export your data'],
     ].filter(([re]) => re.test(t)).map(([, label]) => label);
     return flags.length ? [{
       level: 'ok', id: 'policy-good', title: 'Policy has good signs',
@@ -246,7 +249,7 @@ function summarize(findings, ctx, scan) {
   if (noPolicy) s += '; no privacy policy could be found';
   else if (unreadable) s += "; the privacy policy couldn't be read";
   else if (n && undisclosed === n) s += `; the privacy policy mentions none of them`;
-  else if (undisclosed) s += `; the privacy policy doesn't mention ${undisclosed} of them`;
+  else if (undisclosed) s += `; the privacy policy names only ${n - undisclosed} of them`;
   else if (n) s += '; the privacy policy names them';
   return `${s}.`;
 }

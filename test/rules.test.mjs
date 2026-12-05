@@ -108,3 +108,19 @@ test('a 404 policy is still "no policy"', () => {
   scan.policy = { url: 'https://quiet.example.org/privacy', status: 404, text: '' };
   assert.ok(ids(analyze(scan, { now })).includes('no-policy'));
 });
+
+// Real scan of edition.cnn.com, Dec 5 2026, in Chrome without blockers (hosts, scripts, frames as
+// captured; cookies trimmed; the WBD policy is an excerpt of the sentences that name companies).
+test('cnn in Chrome: ad tech is known, loaded, and mostly not named in the policy', () => {
+  const report = analyze(load('cnn-chrome'), { now });
+  const companies = report.trackers.map((t) => t.company);
+  for (const c of ['Google Ads', 'Amazon Ads', 'Criteo', 'TripleLift', 'GumGum', 'LiveIntent', 'Wunderkind', 'Nielsen', 'Sovrn'])
+    assert.ok(companies.includes(c), c);
+  assert.ok(report.trackers.length >= 60, `only ${report.trackers.length} trackers`);
+  assert.ok(!report.trackers.some((t) => t.status === 'blocked'), 'nothing is blocked in plain Chrome');
+  const undisclosed = report.findings.find((f) => f.id === 'undisclosed').companies;
+  assert.ok(!undisclosed.includes('Nielsen')); // the policy names Nielsen
+  assert.ok(ids(report).includes('policy-good')); // deletion + portability
+  assert.equal(report.verdict, 'careful');
+  assert.match(report.summary, /^Loads \d+ trackers; the privacy policy names only 1 of them\.$/);
+});
