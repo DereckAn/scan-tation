@@ -33,12 +33,31 @@
       <ui-tabs default-value="findings">
         <ui-tabs-list aria-label="Report">
           <ui-tabs-tab value="findings"><button type="button">Findings</button></ui-tabs-tab>
+          <ui-tabs-tab value="trackers"><button type="button">Trackers</button></ui-tabs-tab>
           <ui-tabs-tab value="raw"><button type="button">Raw data</button></ui-tabs-tab>
         </ui-tabs-list>
         <ui-tabs-panel value="findings"><div id="findings"></div></ui-tabs-panel>
-        <ui-tabs-panel value="raw"><pre id="raw"></pre></ui-tabs-panel>
+        <ui-tabs-panel value="trackers"><ul id="trackers"></ul></ui-tabs-panel>
+        <ui-tabs-panel value="raw">
+          <ui-collapsible>
+            <ui-collapsible-trigger><button type="button" aria-expanded="false">Show scan JSON</button></ui-collapsible-trigger>
+            <ui-collapsible-panel hidden>
+              <ui-scroll-area>
+                <ui-scroll-area-viewport role="region" aria-label="Scan JSON">
+                  <ui-scroll-area-content><pre id="raw"></pre></ui-scroll-area-content>
+                </ui-scroll-area-viewport>
+                <ui-scroll-area-scrollbar orientation="vertical"><ui-scroll-area-thumb></ui-scroll-area-thumb></ui-scroll-area-scrollbar>
+              </ui-scroll-area>
+            </ui-collapsible-panel>
+          </ui-collapsible>
+        </ui-tabs-panel>
       </ui-tabs>
     </section>
   </main>
+  <ui-toast-region>
+    <template>
+      <ui-toast><ui-toast-title></ui-toast-title></ui-toast>
+    </template>
+  </ui-toast-region>
 </body>
 </html>

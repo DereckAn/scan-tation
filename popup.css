@@ -74,3 +74,14 @@ main { padding: 16px; }
 #verdict { margin: 16px 0 12px; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
 #verdict h2 { margin: 0 0 4px; font-size: 16px; }
 #verdict p { margin: 0; }
+
+#trackers { list-style: none; margin: 0; padding: 0; }
+#trackers li { padding: 8px 0; border-bottom: 1px solid var(--border); }
+#trackers .company { all: unset; font-weight: 600; cursor: help; border-bottom: 1px dotted var(--muted); }
+#trackers .company:focus-visible { outline: 2px solid var(--accent); }
+#trackers .category { margin-left: 6px; font-size: 12px; color: var(--muted); }
+#trackers .hosts { display: block; font-size: 12px; color: var(--muted); word-break: break-all; }
+ui-scroll-area { height: 260px; position: relative; }
+ui-scroll-area-viewport { width: 100%; height: 100%; }
+ui-scroll-area-scrollbar { width: 6px; right: 0; top: 0; bottom: 0; position: absolute; }
+ui-scroll-area-thumb { background: var(--border); border-radius: 3px; }

@@ -1,8 +1,13 @@
 import '@ui-sdk/web/button';
 import '@ui-sdk/web/tabs';
 import '@ui-sdk/web/accordion';
+import '@ui-sdk/web/tooltip';
+import '@ui-sdk/web/collapsible';
+import '@ui-sdk/web/scroll-area';
+import { toast } from '@ui-sdk/web/toast';
 import { scanTab } from './scan.js';
 import { analyze } from './rules.js';
+import { CATEGORY_WHY } from './trackers.js';
 
 const $ = (id) => document.getElementById(id);
 const statusEl = $('status');
@@ -23,7 +28,9 @@ $('rescan').addEventListener('action', (event) => {
 });
 
 $('copy').addEventListener('action', (event) => {
-  if (lastScan) event.detail.waitUntil(navigator.clipboard.writeText(JSON.stringify(lastScan, null, 2)));
+  if (!lastScan) return;
+  event.detail.waitUntil(navigator.clipboard.writeText(JSON.stringify(lastScan, null, 2))
+    .then(() => toast('Copied scan JSON')));
 });
 
 function reloadTab() {
@@ -71,6 +78,16 @@ function render(report, scan) {
       </ui-accordion-trigger></h3></ui-accordion-header>
       <ui-accordion-panel hidden><p>${esc(f.detail)}</p></ui-accordion-panel>
     </ui-accordion-item>`).join('')}</ui-accordion>`;
+
+  $('trackers').innerHTML = report.trackers.length ? report.trackers.map((t) => `
+    <li>
+      <ui-tooltip>
+        <ui-tooltip-trigger><button type="button" class="company">${esc(t.company)}</button></ui-tooltip-trigger>
+        <ui-tooltip-content>${esc(CATEGORY_WHY[t.category] ?? t.category)}</ui-tooltip-content>
+      </ui-tooltip>
+      <span class="category">${esc(t.category)}</span>
+      <span class="hosts">${t.hosts.map(esc).join(', ')}</span>
+    </li>`).join('') : '<li>No known trackers.</li>';
 
   $('raw').textContent = JSON.stringify(scan, null, 2);
 }
