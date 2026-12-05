@@ -17,14 +17,17 @@ Everything runs locally. Nothing leaves the browser except fetching the site's o
 manifest.json      MV3 manifest, permissions
 background.js      service worker: records every request per tab
 collect.js         injected into the page on scan: scripts, iframes, forms, banner, policy links
+scan.js            popup side: builds the scan object (request log, collect, cookies, policy text)
 trackers.js        domain → { company, category } list + known tracking cookie names
+trackers.generated.js  optional extra list from Disconnect (scripts/gen-trackers.mjs)
+psl.js             trimmed public suffix list → registrable domain
 rules.js           pure: scan data → findings[] + verdict   (the "brain")
-popup.html/.js     runs the scan, fetches policy text, renders the report with ui-sdk components
+popup.html/.js     runs the scan, renders the report with ui-sdk components
 popup.css          styles for the (unstyled) ui-sdk components
 package.json       @ui-sdk/web + @ui-sdk/core + esbuild, all exact; scripts: build, test
 icons/             16/32/48/128 PNG
-test/rules.test.mjs  node:assert test, fixture = the real lounge.ai scan
-test/fixtures/lounge.json  that fixture
+test/*.test.mjs    node:test + node:assert
+test/fixtures/     lounge.json (rebuilt from the Nov 30 notes), clean.json
 ```
 
 ## Permissions (manifest)
@@ -56,7 +59,7 @@ test/fixtures/lounge.json  that fixture
   requests: [{ host, type }],           // deduped
   cookies:  [{ name, domain }],
   page: { scripts, iframes: [{src, hidden}], forms: [action], hasConsentBanner },
-  policy: { url, text, status },        // text '' if missing
+  policy: { url, text, status, source },  // text '' if missing; source fetched|rendered
   terms:  { url, text, status }
 }
 ```
@@ -100,16 +103,20 @@ Tracked on the [scan-tation board](https://github.com/users/DereckAn/projects/8)
 | Phase | Issue | Status |
 |-------|-------|--------|
 | 0. Repo skeleton + manifest; load unpacked, icon shows a popup with a ui-sdk button | #1 | ✅ Done (`d3b08a9`) |
-| 1. background.js request log + collect.js + cookies → dump raw scan JSON in the popup | #2 (#3, #4, #5) | Todo |
-| 2. trackers.js + rules.js + test with the lounge.ai fixture | #6 (#7, #8, #9) | Todo |
-| 3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible) | #10 | Todo |
-| 4. Hardening: client-rendered policy fallback, partitioned cookies, more trackers, PSL | #11 (#12–#15) | Todo |
+| 1. background.js request log + collect.js + cookies → dump raw scan JSON in the popup | #2 (#3, #4, #5) | ✅ Done |
+| 2. trackers.js + rules.js + test with the lounge.ai fixture | #6 (#7, #8, #9) | ✅ Done |
+| 3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible) | #10 | ✅ Done |
+| 4. Hardening: client-rendered policy fallback, partitioned cookies, more trackers, PSL | #11 (#12–#15) | ✅ Done |
 | Later: Option 2 — Chrome's built-in Gemini Nano for a prose summary | #16 | Backlog |
 
-Phase 0 notes:
-- The manifest declares all permissions already, but no `background` key: Chrome refuses to load
-  an extension whose service worker file is missing. #3 adds both.
-- Not yet verified by loading unpacked in real Chrome; the popup was checked as a served page.
+Workflow: one branch and one PR per issue; parent issues close with their last child's PR.
+
+Notes:
+- The raw Nov 30 lounge.ai scan was not kept; `test/fixtures/lounge.json` rebuilds it from the
+  findings recorded above. Replace it with a real "Copy scan JSON" export when convenient.
+- The popup UI was checked as a served page (`popup.html?fixture=lounge`). The extension has
+  not yet been loaded unpacked in real Chrome; do that before trusting the Chrome-API parts
+  (background log, cookies, rendered-policy tab).
 
 ## Known limits (say so in the UI)
 - Sees only what loads in your browser, not what the server does afterwards.

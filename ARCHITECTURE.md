@@ -36,7 +36,8 @@ flowchart LR
 |-----------|---------|-----|-------------|
 | `background.js` | service worker, always | Log every completed request per tab | Chrome APIs only |
 | `collect.js` | the page, only when a scan runs | Report scripts, iframes, forms, cookie banner, policy links | The DOM only |
-| `popup.js` | popup, while open | Gather everything into one scan object, call rules, render with ui-sdk components | Chrome APIs, `rules.js`, `@ui-sdk/web` |
+| `scan.js` | popup, while open | Gather everything into one scan object | Chrome APIs, `psl.js` |
+| `popup.js` | popup, while open | Run the scan, call rules, render with ui-sdk components | `scan.js`, `rules.js`, `@ui-sdk/web` |
 | `trackers.js` | imported module | Map a hostname or cookie name to `{company, category, aliases}` | Nothing (pure data and lookups) |
 | `rules.js` | imported module | Scan object → findings + verdict | `trackers.js` only (pure, no Chrome APIs) |
 
@@ -101,7 +102,7 @@ The scan object is the only thing `rules.js` sees. Anything new a rule needs get
  *     forms: string[],                         // resolved form action URLs
  *     hasConsentBanner: boolean,
  *   },
- *   policy: { url: string|null, status: number|null, text: string },
+ *   policy: { url: string|null, status: number|null, text: string, source?: 'fetched'|'rendered' },
  *   terms:  { url: string|null, status: number|null, text: string },
  * }} Scan */
 
@@ -122,8 +123,9 @@ array; `ctx` holds precomputed lookups (trackers found, first-party domain) so r
 | Inject `collect.js` only on scan (not a permanent content script) | Zero cost on pages you never scan | We need data from before the user clicks |
 | Request log is always on | Trackers fire on load; starting at click time would miss them | — |
 | Hand-curated tracker list | Small, license-clean, readable | Coverage gaps hurt; generate from Tracker Radar / Disconnect |
-| "First party" = registrable domain by simple last-two-labels rule | No dependency on the Public Suffix List | False matches on `co.uk`-style domains; bundle a PSL subset |
-| Policy text from `fetch` + `DOMParser` | No extra tabs opened | Client-rendered policies come back empty; fall back to a background tab |
+| "First party" = registrable domain from a trimmed PSL (`psl.js`, ~130 suffixes) | No full-list dependency, covers `co.uk`, `com.mx`, `github.io` | A real site is misjudged; bundle the full PSL |
+| Policy text from `fetch` + `DOMParser`; under 500 chars → read the rendered page in a background tab | Fast path opens no tabs; JS-rendered policies still work | — |
+| Optional generated tracker list (Disconnect) under the curated one | Coverage without losing curated names/aliases | Licence (CC BY-NC-SA) blocks a commercial release |
 
 ## Popup UI (ui-sdk)
 
@@ -163,17 +165,22 @@ Build: `npm run build` → `esbuild popup.js --bundle --format=esm --outfile=pop
 manifest.json
 background.js
 collect.js
+scan.js            builds the scan object (Chrome APIs)
+psl.js             trimmed public suffix list
 popup.html
 popup.js           source (imports @ui-sdk/web)
 popup.bundle.js    built by `npm run build`, gitignored
 popup.css
 package.json       @ui-sdk/web + @ui-sdk/core + esbuild, all exact; scripts: build, test
 trackers.js
+trackers.generated.js   empty until `npm run gen:trackers`
 rules.js
+scripts/gen-trackers.mjs
 icons/
 test/
   rules.test.mjs
-  fixtures/lounge.json
+  gen-trackers.test.mjs
+  fixtures/lounge.json, clean.json
 PLAN.md
 ARCHITECTURE.md
 ```
