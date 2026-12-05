@@ -1,45 +1,79 @@
 {
-  "pageUrl": "https://lounge.ai/",
+  "pageUrl": "https://ai.lounge.ai/",
   "protocol": "https:",
   "requests": [
-    { "host": "lounge.ai", "type": "main_frame" },
-    { "host": "www.lounge.ai", "type": "script" },
-    { "host": "fonts.googleapis.com", "type": "stylesheet" },
-    { "host": "fonts.gstatic.com", "type": "font" },
-    { "host": "www.googletagmanager.com", "type": "script" },
-    { "host": "googleads.g.doubleclick.net", "type": "script" },
-    { "host": "www.googleadservices.com", "type": "script" },
-    { "host": "connect.facebook.net", "type": "script" },
-    { "host": "www.facebook.com", "type": "image" },
-    { "host": "snap.licdn.com", "type": "script" },
-    { "host": "px.ads.linkedin.com", "type": "image" },
-    { "host": "js.cometly.com", "type": "script" },
-    { "host": "t.cometly.com", "type": "xmlhttprequest" }
+    {
+      "host": "ai.lounge.ai",
+      "type": "main_frame"
+    },
+    {
+      "host": "auth.lounge.ai",
+      "type": "image"
+    },
+    {
+      "host": "avatars.githubusercontent.com",
+      "type": "image"
+    },
+    {
+      "host": "lh3.googleusercontent.com",
+      "type": "image"
+    },
+    {
+      "host": "tiles.openfreemap.org",
+      "type": "xmlhttprequest"
+    }
   ],
   "cookies": [
-    { "name": "_ga", "domain": ".lounge.ai" },
-    { "name": "_ga_7XKQ2M", "domain": ".lounge.ai" },
-    { "name": "_gcl_au", "domain": ".lounge.ai" },
-    { "name": "_fbp", "domain": ".lounge.ai" },
-    { "name": "li_gc", "domain": ".linkedin.com" },
-    { "name": "comet_token", "domain": ".lounge.ai" }
+    {
+      "name": "lg-origin",
+      "domain": "ai.lounge.ai"
+    },
+    {
+      "name": "lg-anon",
+      "domain": "ai.lounge.ai"
+    },
+    {
+      "name": "__cf_bm",
+      "domain": ".auth.lounge.ai"
+    }
   ],
   "page": {
-    "scripts": [
-      "https://www.googletagmanager.com/gtag/js?id=AW-0000000",
-      "https://connect.facebook.net/en_US/fbevents.js",
-      "https://snap.licdn.com/li.lms-analytics/insight.min.js",
-      "https://js.cometly.com/comet.js"
+    "forms": [
+      "https://ai.lounge.ai/signup"
     ],
-    "iframes": [],
-    "forms": ["https://lounge.ai/waitlist"],
     "hasConsentBanner": false,
-    "policyLinks": [{ "kind": "privacy", "href": "https://lounge.ai/privacy" }]
+    "iframes": [],
+    "policyLinks": [
+      {
+        "href": "https://ai.lounge.ai/terms",
+        "kind": "terms"
+      },
+      {
+        "href": "https://ai.lounge.ai/privacy",
+        "kind": "privacy"
+      }
+    ],
+    "scripts": [
+      "https://snap.licdn.com/li.lms-analytics/insight.min.js",
+      "https://connect.facebook.net/en_US/fbevents.js",
+      "https://ai.lounge.ai/_next/static/immutable/chunks/2fm_rhppxfl88.js",
+      "https://ai.lounge.ai/_next/static/immutable/chunks/41p1fzz7i4_tw.js",
+      "https://www.googletagmanager.com/gtag/js?id=AW-16709232574",
+      "https://www.googletagmanager.com/gtag/js?id=G-SQSWC32TRK",
+      "https://t.cometlytrack.com/e?uid=a37b4b-3377699761000009-252e34-s",
+      "https://ai.lounge.ai/_next/static/immutable/chunks/12_regqf-7hys.js"
+    ]
   },
   "policy": {
-    "url": "https://lounge.ai/privacy",
+    "url": "https://ai.lounge.ai/privacy",
     "status": 200,
-    "text": "Privacy Policy DRAFT - for counsel to review before publishing. Last updated: November 2, 2026. Lounge (\"we\", \"us\") respects your privacy. This policy explains what information we collect when you use our website and services. Information you give us: your name, email address and any messages you send us when you join the waitlist. Information collected automatically: device and browser type, pages viewed and the referring site, collected through cookies and similar technologies to understand how the site is used and to improve our marketing. How we use information: to provide and improve the service, to contact you about the waitlist, and to measure the performance of our campaigns. Sharing: we share information with service providers who help us operate the site, under contracts that limit their use of it. Your choices: you can opt out of marketing emails at any time. Contact: privacy@lounge.ai."
+    "source": "fetched",
+    "text": "Privacy Policy How AI Lounge collects, uses and protects your data, in plain language. What we collect Your email and sign-in identity (GitHub, Google or magic link); what you put on your profile; your posts, RSVPs, upvotes and messages; public data you connect (GitHub repos, Hugging Face models); billing details held by Stripe, never by us; product analytics (pages viewed, features used) tied to your account. How we use it To run the community: show your profile, deliver notifications and digests, verify ARR bands, approve chat-group joins, compute the leaderboard, and improve the product. We do not sell personal data. Sponsors see aggregate numbers, never member lists. Pre-built profiles For builders who have not joined, we show only information already public on GitHub or Hugging Face, link to its source, and remove it on request or after 180 days. Invite emails go only to addresses the person made public, at most twice. Your controls Visibility (public or members-only), map opt-out, email preferences, data export and account deletion are in Settings. Deleting your account removes your profile and posts within 30 days; backups purge within 90. Processors Supabase (database, auth), Stripe (billing), Vercel (hosting), Resend (email), PostHog (analytics), Zoom (calls), Telegram (chat). Each is bound by a data-processing agreement. Contact hello@lounge.ai · Rise Worldwide, Inc., Austin, TX. EU/UK residents may exercise GDPR rights by email. Last updated October 2026"
   },
-  "terms": { "url": "https://lounge.ai/terms", "status": 404, "text": "" }
+  "terms": {
+    "url": "https://ai.lounge.ai/terms",
+    "status": 200,
+    "source": "fetched",
+    "text": "Terms of Service 1. The service AI Lounge (operated by Rise Worldwide, Inc.) is a community for people building AI products. Last updated October 2026 · hello@lounge.ai"
+  }
 }

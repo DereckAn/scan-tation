@@ -41,6 +41,9 @@ function context(scan) {
   };
 }
 
+/** Shorter than this, the policy is treated as missing (a landing page, an error, a JS shell). */
+const POLICY_MIN = 200;
+
 const list = (items) => items.join(', ');
 const plural = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
@@ -94,7 +97,7 @@ const RULES = [
   },
   // 6. Tracker company not mentioned in the privacy policy
   (scan, ctx) => {
-    if (!ctx.policyText) return [];
+    if (ctx.policyText.length < POLICY_MIN) return []; // rule 7 reports the missing policy instead
     const missing = ctx.trackers.filter((t) => !t.aliases.some((a) => mentions(ctx.policyText, a)));
     return missing.length ? [{
       level: 'bad', id: 'undisclosed', title: `Policy doesn't mention ${plural(missing.length, 'tracker')}`,
@@ -105,7 +108,7 @@ const RULES = [
   },
 
   // 7. No privacy policy
-  (scan, ctx) => ctx.policyText.length >= 200 ? [] : [{
+  (scan, ctx) => ctx.policyText.length >= POLICY_MIN ? [] : [{
     level: 'bad', id: 'no-policy', title: 'No privacy policy found',
     detail: scan.policy?.url
       ? `Tried ${scan.policy.url} (${scan.policy.status ?? 'no response'}) and found no readable policy.`
@@ -136,9 +139,9 @@ const RULES = [
     const t = ctx.policyText;
     const flags = [
       [/do not sell|don't sell|never sell|will not sell/, 'says it does not sell your data'],
-      [/delete your (account|data|information)/, 'explains how to delete your data'],
+      [/delete your (account|data|personal data|information)|account deletion|deleting your account/, 'explains how to delete your data'],
       [/\bgdpr\b|general data protection regulation/, 'covers GDPR rights'],
-      [/data portability|export (your|a copy of your) data|copy of your (personal )?data/, 'lets you export your data'],
+      [/data portability|data export|export (your|a copy of your) data|download (a copy of )?your data|copy of your (personal )?data/, 'lets you export your data'],
     ].filter(([re]) => re.test(t)).map(([, label]) => label);
     return flags.length ? [{
       level: 'ok', id: 'policy-good', title: 'Policy has good signs',
@@ -183,7 +186,7 @@ function mentions(text, phrase) {
 
 /** "Last updated: March 3, 2021" / "Effective 2021-03-03" → ms, or null. */
 export function policyDate(text) {
-  const m = text.match(/(last (updated|modified|revised)|effective( date)?|updated( on)?)\s*[:\-–]?\s*(?:on\s+)?([A-Za-z]+\.? \d{1,2}(?:st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4})/i);
+  const m = text.match(/(last (updated|modified|revised)|effective( date)?|updated( on)?)\s*[:\-–]?\s*(?:on\s+)?([A-Za-z]+\.? \d{1,2}(?:st|nd|rd|th)?,? \d{4}|\d{1,2} [A-Za-z]+ \d{4}|\d{4}-\d{2}-\d{2}|\d{1,2}\/\d{1,2}\/\d{4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? \d{4})/i);
   if (!m) return null;
   const t = Date.parse(m[5].replace(/(\d)(st|nd|rd|th)/, '$1'));
   return Number.isNaN(t) ? null : t;

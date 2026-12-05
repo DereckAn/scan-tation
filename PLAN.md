@@ -27,7 +27,7 @@ popup.css          styles for the (unstyled) ui-sdk components
 package.json       @ui-sdk/web + @ui-sdk/core + esbuild, all exact; scripts: build, test
 icons/             16/32/48/128 PNG
 test/*.test.mjs    node:test + node:assert
-test/fixtures/     lounge.json (rebuilt from the Nov 30 notes), clean.json
+test/fixtures/     lounge.json, cnn.json (real scans, Dec 5), clean.json
 ```
 
 ## Permissions (manifest)
@@ -93,9 +93,10 @@ Upgrade path: generate from DuckDuckGo Tracker Radar / Disconnect list
 (both CC BY-NC-SA — fine for a personal/non-commercial project, check before selling).
 
 ## Test
-`npm test` (`node --test`, picks up `test/*.test.mjs`) — runs `analyze()` on the lounge.ai fixture and asserts it finds:
-Google Ads, Meta, LinkedIn, Cometly; no consent banner; those 4 not in the policy;
-"draft" red flag; verdict = "Be careful".
+`npm test` (`node --test`, picks up `test/*.test.mjs`) — runs `analyze()` on real scans
+(ai.lounge.ai, edition.cnn.com, both Dec 5 2026) and a clean site. lounge.ai must find Google Ads,
+Meta, LinkedIn, Cometly, none named in its policy, verdict "Be careful"; CNN must find its ad tech
+and report its privacy landing page as "no policy" only.
 
 ## Phases
 Tracked on the [scan-tation board](https://github.com/users/DereckAn/projects/8).
@@ -107,16 +108,16 @@ Tracked on the [scan-tation board](https://github.com/users/DereckAn/projects/8)
 | 2. trackers.js + rules.js + test with the lounge.ai fixture | #6 (#7, #8, #9) | ✅ Done |
 | 3. Popup report UI (verdict on top, findings grouped bad → warn → ok, raw data collapsible) | #10 | ✅ Done |
 | 4. Hardening: client-rendered policy fallback, partitioned cookies, more trackers, PSL | #11 (#12–#15) | ✅ Done |
+| 5. Fixes from real scans: policy reading, tracker coverage, rule fixes | #29 (#30–#32) | ✅ Done |
 | Later: Option 2 — Chrome's built-in Gemini Nano for a prose summary | #16 | Backlog |
 
 Workflow: one branch and one PR per issue; parent issues close with their last child's PR.
 
 Notes:
-- The raw Nov 30 lounge.ai scan was not kept; `test/fixtures/lounge.json` rebuilds it from the
-  findings recorded above. Replace it with a real "Copy scan JSON" export when convenient.
-- The popup UI was checked as a served page (`popup.html?fixture=lounge`). The extension has
-  not yet been loaded unpacked in real Chrome; do that before trusting the Chrome-API parts
-  (background log, cookies, rendered-policy tab).
+- Fixtures are real "Copy scan JSON" exports. lounge.ai's policy no longer says "draft"; that
+  rule is covered by a synthetic case.
+- First real scans (Dec 5) worked end to end in Chrome. The landing-page follow and main-content
+  reading (#30) were checked against the live pages, not yet through the extension itself.
 
 ## Known limits (say so in the UI)
 - Sees only what loads in your browser, not what the server does afterwards.

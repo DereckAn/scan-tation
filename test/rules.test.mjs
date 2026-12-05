@@ -7,21 +7,38 @@ const load = (name) => JSON.parse(readFileSync(new URL(`fixtures/${name}.json`, 
 const now = Date.parse('2026-11-30');
 const ids = (report) => report.findings.map((f) => f.id);
 
-test('lounge.ai: trackers, no banner, undisclosed, draft, careful', () => {
+// Real scan of ai.lounge.ai, Dec 5 2026 (Copy scan JSON; policy text as readDoc returns it).
+test('lounge.ai: four trackers before consent, none named in the policy', () => {
   const report = analyze(load('lounge'), { now });
   const companies = report.trackers.map((t) => t.company);
   for (const c of ['Google Ads', 'Meta', 'LinkedIn', 'Cometly']) assert.ok(companies.includes(c), c);
 
-  const cookies = report.findings.find((f) => f.id === 'tracking-cookies');
-  assert.equal(cookies.level, 'warn'); // no consent banner
-
   const undisclosed = report.findings.find((f) => f.id === 'undisclosed');
   for (const c of ['Google Ads', 'Meta', 'LinkedIn', 'Cometly']) assert.ok(undisclosed.companies.includes(c), c);
 
-  assert.ok(ids(report).includes('policy-draft'));
-  assert.ok(!ids(report).includes('no-policy'));
+  const good = report.findings.find((f) => f.id === 'policy-good').detail;
+  for (const g of ['does not sell', 'delete', 'GDPR', 'export']) assert.ok(good.includes(g), g);
+  assert.ok(!ids(report).includes('policy-old')); // "Last updated October 2026"
   assert.equal(report.verdict, 'careful');
   assert.match(report.summary, /before any consent; the privacy policy mentions none of them/);
+});
+
+// Real scan of edition.cnn.com, Dec 5 2026, captured before #30: the policy is a landing page.
+test('cnn: ad tech found, landing page is "no policy" without also "not mentioned"', () => {
+  const report = analyze(load('cnn'), { now });
+  const companies = report.trackers.map((t) => t.company);
+  for (const c of ['Permutive', 'Magnite (Rubicon)', 'Integral Ad Science', 'Bombora', 'Piano', 'FreeWheel', 'Google Ads', 'comScore'])
+    assert.ok(companies.includes(c), c);
+  assert.ok(ids(report).includes('no-policy'));
+  assert.ok(!ids(report).includes('undisclosed'));
+  assert.ok(ids(report).includes('hidden-iframe'));
+  assert.equal(report.verdict, 'careful');
+});
+
+test('unfinished policy is flagged', () => {
+  const scan = load('clean');
+  scan.policy.text = 'DRAFT - for counsel to review. ' + scan.policy.text;
+  assert.ok(ids(analyze(scan, { now })).includes('policy-draft'));
 });
 
 test('clean site comes out clean', () => {
@@ -39,6 +56,7 @@ test('"we may sell" without a negation is a red flag', () => {
 test('policyDate reads common formats', () => {
   assert.equal(policyDate('Last updated: March 3rd, 2019'), Date.parse('March 3, 2019'));
   assert.equal(policyDate('Effective date: 2024-01-02'), Date.parse('2024-01-02'));
+  assert.equal(policyDate('Last updated October 2026'), Date.parse('October 2026'));
   assert.equal(policyDate('no date here'), null);
 });
 

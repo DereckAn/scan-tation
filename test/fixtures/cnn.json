@@ -1,0 +1,255 @@
+{
+  "pageUrl": "https://edition.cnn.com/",
+  "protocol": "https:",
+  "requests": [
+    {
+      "host": "accounts.google.com",
+      "type": "script"
+    },
+    {
+      "host": "atlas.ngtv.io",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "busy.any-any.prd.api.discomax.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "busy.any-latam.prd.api.bolt.cnn.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "buy.tinypass.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "c2.piano.io",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "cdn.tinypass.com",
+      "type": "script"
+    },
+    {
+      "host": "collector.cdp.cnn.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "default.any-any.prd.api.bolt.cnn.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "edition.cnn.com",
+      "type": "main_frame"
+    },
+    {
+      "host": "experience.piano.io",
+      "type": "script"
+    },
+    {
+      "host": "fave.api.cnn.io",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "fly.live.cnn.latam.prd.media.max.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "fonts.googleapis.com",
+      "type": "stylesheet"
+    },
+    {
+      "host": "gcp.live.cnn.latam.prd.media.max.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "js.stripe.com",
+      "type": "script"
+    },
+    {
+      "host": "lightning.cnn.com",
+      "type": "script"
+    },
+    {
+      "host": "lightning.warnermediacdn.com",
+      "type": "sub_frame"
+    },
+    {
+      "host": "m.stripe.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "m.stripe.network",
+      "type": "sub_frame"
+    },
+    {
+      "host": "media.cnn.com",
+      "type": "image"
+    },
+    {
+      "host": "nova.api.cnn.io",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "register.mediamelon.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "registry.api.cnn.io",
+      "type": "script"
+    },
+    {
+      "host": "wmff.warnermediacdn.com",
+      "type": "xmlhttprequest"
+    },
+    {
+      "host": "www.i.cdn.cnn.com",
+      "type": "script"
+    },
+    {
+      "host": "z.cdp-dev.cnn.com",
+      "type": "script"
+    },
+    {
+      "host": "zion.api.cnn.io",
+      "type": "xmlhttprequest"
+    }
+  ],
+  "cookies": [
+    {
+      "name": "g_state",
+      "domain": "edition.cnn.com"
+    },
+    {
+      "name": "__stripe_mid",
+      "domain": ".edition.cnn.com"
+    },
+    {
+      "name": "__stripe_sid",
+      "domain": ".edition.cnn.com"
+    },
+    {
+      "name": "ACCOUNT_CHOOSER",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "LSOLH",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "OTZ",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "LSID",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "__Host-1PLSID",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "__Host-3PLSID",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "__Host-GAPS",
+      "domain": "accounts.google.com"
+    },
+    {
+      "name": "sp",
+      "domain": "collector.cdp.cnn.com"
+    },
+    {
+      "name": "m",
+      "domain": "m.stripe.com"
+    }
+  ],
+  "page": {
+    "forms": [
+      "https://edition.cnn.com/",
+      "https://www.cnn.com/search",
+      "https://www.cnn.com/search"
+    ],
+    "hasConsentBanner": true,
+    "iframes": [
+      {
+        "hidden": true,
+        "src": "https://lightning.warnermediacdn.com/cdp/psmtk/getcdpid.html"
+      },
+      {
+        "hidden": true,
+        "src": "https://js.stripe.com/v3/m-outer-0edadf75b42c6ef7240c043f3272f3f9.html"
+      }
+    ],
+    "policyLinks": [
+      {
+        "href": "https://edition.cnn.com/audio/podcasts/terms-of-service-with-clare-duffy",
+        "kind": "terms"
+      },
+      {
+        "href": "https://edition.cnn.com/terms",
+        "kind": "terms"
+      },
+      {
+        "href": "https://edition.cnn.com/privacy",
+        "kind": "privacy"
+      },
+      {
+        "href": "https://edition.cnn.com/#",
+        "kind": "cookie"
+      },
+      {
+        "href": "https://www.cnn.com/privacy",
+        "kind": "privacy"
+      }
+    ],
+    "scripts": [
+      "https://cdn.cxense.com/cx.cce.js",
+      "https://cdn.tinypass.com/api/tinypass.min.js",
+      "https://lightning.cnn.com/cdp/psm/i/web/release/4.8.0/psm.legacy.min.umd.js",
+      "https://www.i.cdn.cnn.com/zion/zion-mb.min.js",
+      "https://z.cdp-dev.cnn.com/zfm/zfh-3.js",
+      "https://lightning.cnn.com/analytics/comscore/comscore-JS-7.13.1.min.js",
+      "https://lightning.cnn.com/cdp/psm/brands/cnn/web/release/psm.min.js",
+      "https://btloader.com/tag?o=5762268746743808&upapi=true",
+      "https://cadmus.script.ac/d2uap9jskdzp2/script.js",
+      "https://securepubads.g.doubleclick.net/tag/js/gpt.js",
+      "https://www.ugdturner.com/xd.sjs",
+      "https://static.adsafeprotected.com/publisher/925660/ebfdc39c-b42a-11f0-aa09-0e6958f30139.min.js",
+      "https://8512b548-2306-4976-a576-a880f2c35e4e.edge.permutive.app/6adbc4e9-beda-4b9e-9117-43ec3a80e1d0-web.js",
+      "https://segment-data.zqtk.net/turner-47fcf6",
+      "https://micro.rubiconproject.com/prebid/dynamic/11016.js",
+      "https://secure.quantserve.com/quant.js",
+      "https://sb.scorecardresearch.com/cs/6035748/beacon.js",
+      "https://vi.ml314.com/get?eid=64240",
+      "https://cdn.ml314.com/taglw.js",
+      "https://lightning.cnn.com/launch/7be62238e4c3/97fa00444124/launch-2878c87af5e3.min.js",
+      "https://cdn.optimizely.com/public/125375509/s/landingprod.js",
+      "https://static.chartbeat.com/js/chartbeat_mab.js",
+      "https://tag.wknd.ai/7291/i.js",
+      "https://live.rezync.com/sync?zmpID=cnn",
+      "https://static.chartbeat.com/js/chartbeat_video.js",
+      "https://experience.piano.io/xbuilder/experience/load?aid=RCoM2QBLpu",
+      "https://js.stripe.com/dahlia/stripe.js",
+      "https://ads.stickyadstv.com/user-matching?id=185",
+      "https://ads.stickyadstv.com/auto-user-sync",
+      "https://edition.cnn.com/wbdotp/scripttemplates/otSDKStub.js",
+      "https://accounts.google.com/gsi/client",
+      "https://edition.cnn.com/wbdotp/scripttemplates/202610.1.0/otBannerSdk.js",
+      "https://registry.api.cnn.io/bundles/fave/4.74.0/app"
+    ]
+  },
+  "policy": {
+    "url": "https://www.wbdprivacy.com/policycenter/b2c/",
+    "status": 200,
+    "source": "fetched",
+    "text": "Processing Error × Close Privacy Center Our Privacy Approach Privacy Policy Terms of Use Cookie Settings TM & © 2026 All rights reserved."
+  },
+  "terms": {
+    "url": "https://edition.cnn.com/audio/podcasts/terms-of-service-with-clare-duffy",
+    "status": 200,
+    "source": "fetched",
+    "text": "CNN Podcasts. Terms of Service with Clare Duffy. (Podcast page picked by the pre-#30 build; trimmed.)"
+  }
+}
