@@ -70,3 +70,7 @@ main { padding: 16px; }
   border: 1px solid var(--border);
   font-weight: 500;
 }
+
+#verdict { margin: 16px 0 12px; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+#verdict h2 { margin: 0 0 4px; font-size: 16px; }
+#verdict p { margin: 0; }
